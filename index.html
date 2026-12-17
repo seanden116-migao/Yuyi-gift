@@ -41,6 +41,7 @@ header.top b{font-size:16px;flex:1}
 .tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;margin-bottom:4px;transform:rotate(-2deg)}
 .q{border:2px solid var(--brown)}
 .ans{border-inline-start:4px solid var(--brown)}
+.pt{white-space:normal;margin:0 0 12px;line-height:1.7}.pt:last-child{margin:0}.pt b{display:inline-block;background:var(--line);color:var(--brown);border-radius:6px;padding:0 8px;margin-bottom:4px;font-size:14px}.pt span{display:block}
 .chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
 .chk input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--brown)}
 .dock{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -169,6 +170,7 @@ const ids=()=>MODES[st.mode].ids;
 const cur=()=>S.find(s=>s.id===ids()[st.i]);
 let idle=null,cheers=0;
 
+function fmt(t){return '<div style="white-space:normal">'+esc(t).split('\n').map(l=>{const m=l.match(/^([^：]{1,8})：(.*)$/);return m?`<div class="pt"><b>${m[1]}</b><span>${m[2]}</span></div>`:`<div class="pt"><span>${l}</span></div>`}).join('')+'</div>'}
 function home(){
   clearInterval(idle);
   app.innerHTML=`<div class="wrap home">
@@ -193,12 +195,12 @@ function run(){
   h+=`<div class="sys">第 ${st.i+1} / ${total} 站・${esc(s.name)}</div>`;
   h+=bub(`<span class="tag">${esc(s.tag)}</span><br>${esc(s.b[0])}`);
   for(let k=1;k<=Math.min(st.n,s.b.length-1);k++)h+=bub(esc(s.b[k]));
-  if(st.ph>=1){h+=bub(`先看一題示範：\n<b>${esc(s.dq)}</b>`);h+=bub(`<span class="small">範例答案</span>\n${esc(s.da)}`);}
+  if(st.ph>=1){h+=bub(`先看一題示範：\n<b>${esc(s.dq)}</b>`);h+=bub(`<span class="small">範例答案</span>${fmt(s.da)}`);}
   if(st.ph>=2)h+=`<div class="row">${MOCHI}<div class="b q"><span class="tag">換你寫</span>\n<b>${esc(s.q)}</b>\n<span class="small">寫完按下面的按鈕對答案。</span></div></div>`;
   (st.log[st.i]||[]).forEach(c=>h+=bub(esc(c)));
   if(st.ph>=3){
     if(st.ans[s.id])h+=bub(esc(st.ans[s.id]),true);
-    h+=bub(`<span class="small">範例答案（照老師公式寫的）</span>\n${esc(s.a)}`).replace('class="b"','class="b ans"');
+    h+=bub(`<span class="small">範例答案（照老師公式寫的）</span>${fmt(s.a)}`).replace('class="b"','class="b ans"');
     h+=`<div class="row">${MOCHI}<div class="b chk" style="width:88%"><b>評分要點，有寫到就打勾：</b>${s.p.map((p,k)=>`<label><input type="checkbox" data-k="${k}" ${st.chk[s.id+k]?'checked':''}>${esc(p)}</label>`).join('')}</div></div>`;
   }
   let dock='';
