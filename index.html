@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>語藝學30分鐘大禮包</title>
+<meta name="claude:search" content="語藝學期末申論題的互動複習網站，像聊天室一樣由米糕一句一句帶讀重點，再看示範題，最後在作答框寫申論題並對照範例答案和評分要點自己打勾。分 30、60、120 分鐘三種路線，有進度條、集章和完成卡。也可以叫刷題網站、期末考複習工具。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#1c1915);--card:light-dark(#fff,#272320);--ink:light-dark(#2b2420,#f1ebe2);--mute:light-dark(#7a6e64,#b3a89c);--brown:light-dark(#8a5a3b,#d9a77f);--red:light-dark(#b23a3a,#e87b74);--line:light-dark(#e8dfd2,#3a342e);--me:light-dark(#8a5a3b,#6b4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.pri{background:var(--brown);color:#fff;font-weight:700}
+:root[data-theme=dark] .pri{color:#1c1915}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pri{color:#1c1915}}
+.sec{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+header.top b{font-size:16px;flex:1}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brown);transition:width .3s}
+.home h1{font-size:34px;line-height:1.15;margin:8px 0 4px}
+.by{font-size:13px;color:var(--mute);margin:0 0 14px}
+.note{font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
+.hero{display:flex;gap:16px;align-items:center;margin-top:10px}
+.hero svg{width:120px;flex:none}
+.modes{display:grid;gap:12px;margin-top:18px}
+.mode{display:block;width:100%;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:16px}
+.mode strong{font-size:20px;color:var(--brown)}
+.mode span{display:block;font-size:15px;color:var(--mute)}
+.chat{display:flex;flex-direction:column;gap:10px;padding-bottom:150px}
+.row{display:flex;gap:8px;align-items:flex-end;animation:pop .2s ease-out}
+.row svg{width:38px;flex:none}
+.b{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%;white-space:pre-line}
+.row.me{justify-content:flex-end}
+.row.me .b{background:var(--me);color:#fff;border:0;border-radius:16px 16px 4px 16px}
+.sys{align-self:center;font-size:14px;color:var(--mute);text-align:center;padding:6px 0}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;margin-bottom:4px;transform:rotate(-2deg)}
+.q{border:2px solid var(--brown)}
+.ans{border-inline-start:4px solid var(--brown)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.chk input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--brown)}
+.dock{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.dock .wrap{display:flex;flex-direction:column;gap:8px;padding-block:10px}
+.dock .btns{display:flex;gap:8px}
+.dock .btns button{flex:1}
+textarea{width:100%;min-height:130px;font:16px/1.6 inherit;font-family:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.stamp{width:64px;height:64px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:12px;font-weight:700;transform:rotate(-8deg);text-align:center;line-height:1.2;padding:4px}
+.card{background:var(--card);border:2px solid var(--brown);border-radius:20px;padding:22px;text-align:center}
+.card h2{font-size:28px;margin:6px 0}
+.small{font-size:13px;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.row{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const MOCHI=`<svg viewBox="0 0 100 90" aria-hidden="true"><rect x="8" y="14" width="84" height="68" rx="22" fill="#f4e6c8" stroke="#8a5a3b" stroke-width="3"/><rect x="8" y="14" width="84" height="20" rx="14" fill="#e9d2a4"/><g fill="#c9a46a"><circle cx="24" cy="66" r="2"/><circle cx="76" cy="70" r="2"/><circle cx="62" cy="40" r="1.6"/><circle cx="30" cy="42" r="1.6"/></g><circle cx="38" cy="52" r="4" fill="#3a2a20"/><circle cx="62" cy="52" r="4" fill="#3a2a20"/><circle cx="39.5" cy="50.5" r="1.3" fill="#fff"/><circle cx="63.5" cy="50.5" r="1.3" fill="#fff"/><ellipse cx="29" cy="61" rx="5" ry="3" fill="#f0a7a0" opacity=".8"/><ellipse cx="71" cy="61" rx="5" ry="3" fill="#f0a7a0" opacity=".8"/><path d="M44 61 Q50 67 56 61" fill="none" stroke="#3a2a20" stroke-width="2.5" stroke-linecap="round"/><path d="M50 14 Q52 4 60 6" fill="none" stroke="#6a8f4e" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+const S=[
+{id:'bitzer',name:'Bitzer 語藝情境',short:'語藝情境',tag:'這個必考喔！老師說「第三個問題」',
+b:['第一站來最常考的：Bitzer 的語藝情境。老師說這是「第三個問題」，三要素一定要寫齊喔！',
+'一句話版：有一個問題，而且這個問題可以靠說話讓人行動來改善，這就是語藝情境。',
+'定義（Bitzer, 1968）：由人物、事件、物體及關係組成的複合體，裡面有事實上或潛在的缺失；如果話語能促使人做決定或採取行動，這個缺失就能被改善。',
+'三要素：\n① 緊急狀況 exigence：有缺陷、有緊迫性，而且是溝通能改變的。天災本身改不了，不算。\n② 受眾 audience：不是「聽到的人」，是「聽完有能力去行動的人」。\n③ 限制 constraints：信念、態度、傳統、時間、媒介特性。可能是阻礙，也可能變成資源。',
+'加分詞：\n・適切回應：情勢控制回應，就像問題決定答案。\n・kairos 時機：在對的時間，對一群人說「這很重要」。\n・語藝情境 → 語藝行動：語藝存在是為了在世界上產生行動或改變。',
+'答題公式學長姐叮嚀你：先對題 → 講概念 → 舉例子 → 連結課堂或作品。只有例子沒有概念，老師不給分！'],
+dq:'用語藝情境分析：「宿舍下學期要漲價，學生會要發聲明爭取延後。」',
+da:'概念：Bitzer 說語藝情境是有缺失、且話語能促成行動來改善的複合體，三要素是緊急狀況、受眾、限制。\n緊急狀況：漲價下學期就生效，學生來不及準備，這是能靠溝通爭取延後的問題。\n受眾：有權決定的學校行政，以及能連署施壓的住宿生。\n限制：公告已發、學校有財務壓力、學生會聲明常被忽略；但連署人數可以變成資源。\n適切回應：列出數據、提出替代方案，並選在校務會議前發（kairos）。',
+q:'花蓮光復鄉淹水後，你要寫一篇 IG 貼文鼓勵大家捐款。請用 Bitzer 的語藝情境分析這個情境，三要素都要寫，並說明怎樣才算「適切回應」。',
+a:'概念：Bitzer（1968）指出，語藝情境是由人、事、物與關係組成的複合體，其中有事實上或潛在的缺失，若話語能促使人做決定或採取行動，缺失就能被改善。三要素為緊急狀況、受眾與限制。\n緊急狀況：災害本身無法用說話改變，但災民缺物資、重建缺資金，這是能靠募款與動員改善的。\n受眾：有能力捐款、轉發的 IG 使用者，例如學生與上班族。\n限制：IG 使用者注意力只有幾秒、擔心捐款詐騙、災後一陣子就捐款疲乏。也能轉成資源：用限動連結讓人一鍵捐款、附官方帳戶增加可信度。\n適切回應：第一張圖就放「現在缺什麼」，附可信的官方管道，並趁災後黃金時期發布（kairos）。\n連結作品：就像我們把「大學·問」Podcast 剪成短影音放上 IG，也是因應注意力短這個限制所做的適切回應。',
+p:['寫出 Bitzer 的定義（缺失＋話語促成行動）','緊急狀況寫的是「能被溝通改變」的問題','受眾寫的是「能採取行動的人」','限制至少兩種，有提到阻礙或資源','提到適切回應或 kairos','最後連結到課堂或自己的作品']},
+
+{id:'burke',name:'柏克：語藝的本質是認同',short:'柏克認同',tag:'這個必考喔！老師說「第二題」「我會考你」',
+b:['第二站：柏克，「語藝的本質是認同」。老師說「我會考你」，這題穩穩拿分！',
+'人是製造、使用、誤用符號的動物。我們用影音文字做「符號行動」，功能是形塑自我、促成認同。',
+'兩個人因共同的理念、態度或特質連在一起，就是實質共享（consubstantiality），產生「我群感」。\n關鍵句：說服是認同的結果。說服偏單向、帶權威；認同是雙向的共感。',
+'認同三技巧：\n・同情的認同：強調共同點\n・對立的認同：有共同的敵人，區分我們和他們\n・誤同／隱蔽認同：潛移默化、不自覺，例如投射廣告形象就買單',
+'判斷小撇步，問自己三句：\n「我們一樣嗎？」→ 同情\n「我們一起討厭誰？」→ 對立\n「我想變成誰？」→ 誤同',
+'加分：正因為人與人之間有隔閡（區分），認同才可貴。柏克也說語藝是行動，不是動作。'],
+dq:'「颱風天就是要吃泡麵配鯖魚罐頭」用了柏克哪一種認同？為什麼？',
+da:'同情的認同。這句話沒有叫你做什麼，而是點出大家共同的經驗，讓人心想「對，我也是」，產生實質共享和我群感。有了認同，後面推薦商品就容易被說服，這就是「說服是認同的結果」。',
+q:'請說明柏克為什麼主張「語藝的本質是認同」，認同與說服有什麼不同？再用一支你看過的廣告或品牌貼文，分析它用了哪種認同技巧。',
+a:'概念：柏克認為人是使用符號的動物，透過影音文字等符號行動形塑自我、促成認同。當兩人因共同理念、態度產生實質共享，就會形成我群感，說服也隨之而來，所以「說服是認同的結果」。說服偏單向、帶權威；認同則是雙向的共感。\n技巧：同情的認同（強調共同點）、對立的認同（共同敵人）、誤同（潛移默化）。\n舉例：一支主打「小資族精打細算」的超市廣告，用年輕人月底錢包見底的共同處境，讓觀眾覺得「這就是我」，是同情的認同；如果再把「亂花錢的人」塑造成對照組，就加入了對立的認同。\n連結作品：「大學·問」讓教授和學生各自說出「我也曾經這樣想」，用同情的認同縮短師生距離。',
+p:['提到人是符號動物、符號行動','提到實質共享或我群感','寫出「說服是認同的結果」','說明說服單向、認同雙向','至少說出一種技巧並解釋','有實際例子，並連結作品']},
+
+{id:'pr',name:'公關「有品質的論述」＋個案比較',short:'公關論述',tag:'這個必考喔！老師說「問題在這邊，我有給你解答」',
+b:['第三站：公關的「有品質的論述」。老師說「問題在這邊，我有給你解答」，而且考試會發 Joeman 和謝宜容的逐字稿讓你現場分析！',
+'前提：公共關係是說服的藝術，也是一種語藝。當公關被看成論述性活動，語藝能確保論述的品質。',
+'答案公式：Stoica（2019）建議 ① 亞里斯多德三大基石 ＋ ② 普若門論辯，老師再加 ③ 視覺隱喻。',
+'① ethos 服之以德：可信度（能力、人格、名聲）\npathos 動之以情：喚起情緒\nlogos 說之以理：事證＋推論\n② 普若門：聽者、呈現（選一個重點放到聽眾意識中心）、共享（建立共同性）\n③ 視覺隱喻：用圖像讓立場一眼被記住',
+'個案題答題骨架：用三大基石＋普若門＋媒介形式（影片 vs 書面）來比，再用 Bitzer 說兩人情境不同、提 kairos，最後判斷誰比較接近有品質的論述。',
+'背景（新聞整理，考場一律以發下的逐字稿為準）：\nJoeman（2023/11）發不到 4 分鐘的影片直接認錯、不找藉口。\n謝宜容（2024/11）隔多天才發約 7 分鐘自拍影片，被批只承認「沒有及時察覺」、像在演、時機不對。\n考場記得從逐字稿抓原句當證據！'],
+dq:'一間手搖飲被爆用過期茶葉，請用「有品質的論述」規劃道歉聲明。',
+da:'ethos：老闆具名出面，公布已下架的批次，主動請衛生單位抽查。\npathos：真誠道歉，承認讓喝過的顧客擔心。\nlogos：說明原因、退費方式、改善時程。\n普若門：聽者是擔心的顧客；呈現只放一個重點「已全面下架並退費」；共享：「我們也是每天喝自家飲料的人」。\n視覺隱喻：配圖用透明的茶葉罐，象徵「我們不藏」。',
+q:'請比較 Joeman（吸食大麻：道歉影片＋書面聲明）與謝宜容（職場霸凌與部屬輕生：書面聲明＋約 7 分鐘自拍道歉影片）的公關危機處理，用語藝理論分析誰比較接近「有品質的論述」。',
+a:'概念：公關是說服的藝術，也是語藝。Stoica（2019）主張結合三大基石與普若門的論辯（聽者、呈現、共享），老師再加上視覺隱喻，就能達成有品質的論述。\nJoeman：ethos 靠坦白認錯、不推責來重建；pathos 表達對家人與觀眾的愧疚；logos 說明事情經過與願意承擔後果；呈現的重點單一清楚「我錯了」；本人出鏡的影片比書面更顯誠意。\n謝宜容：ethos 失分，沒有正面回應霸凌這個核心爭議，只說沒有及時察覺；pathos 被批像在表演；呈現的重點模糊；kairos 隔多天才發，時機受質疑。\nBitzer 情境：兩人的緊急狀況不同（違法行為 vs 部屬輕生與組織責任），受眾不同（粉絲 vs 社會大眾與公務體系），限制也不同（公眾人物 vs 公務員身分、調查進行中）。\n結論：Joeman 較接近有品質的論述。作答時要從逐字稿引原句當證據。',
+p:['寫出公關是說服、也是語藝','三大基石三項都有用到','用到普若門的聽者／呈現／共享','比較了媒介（影片 vs 書面）或視覺','用 Bitzer 情境或 kairos 比較兩人','有明確結論，並引用文本當證據']},
+
+{id:'canon',name:'語藝五綱',short:'語藝五綱',tag:'這個必考喔！老師說「我打勾的就是一定會考」',
+b:['第四站：語藝五綱。老師原話「我打勾的就是一定會考」，整張對照表都要會！',
+'口訣：想、排、修、存、發 → 創作、組織、風格、記憶、發表，而且是一個循環，發表完又回到創作。',
+'古典版：\n創作：我該說什麼（開題）\n組織：用什麼順序說\n風格：合適的形式\n記憶：背誦講稿\n發表：口語表達',
+'數位實踐版：\n創作：網路資訊蒐尋＋多模態工具\n組織：再混製 remix\n風格：色彩、動畫、字體、互動性\n記憶：資訊識讀（會存、會找、會用）\n發表：使用科技傳輸系統',
+'迷因邏輯版：\n創作：找理由與素材\n組織：挪用、拼湊的再混製\n風格：產生情感共鳴的形式\n記憶：集體主義，影響社會群體\n發表：文本的流通與傳播'],
+dq:'用語藝五綱分析一場畢業典禮致詞。',
+da:'創作：決定主題「謝謝陪我們熬夜的人」，蒐集同學的真實故事。\n組織：笑點開場 → 三段故事 → 感謝 → 祝福。\n風格：口語、帶點自嘲，讓全場有共鳴。\n記憶：背熟重點，只帶提示卡。\n發表：台上的語速、停頓、眼神。',
+q:'請說明語藝五綱，並選一支你看過的 IG Reels 或 YouTube 影片，用五綱的「數位實踐」分析它。',
+a:'概念：語藝五綱是創作、組織、風格、記憶、發表，是一個循環。古典意義分別是：說什麼、什麼順序、合適形式、背誦、口語表達。數位實踐對應為：資訊蒐尋與多模態工具、再混製、設計元素、資訊識讀、科技傳輸系統。\n舉例（美食 Reels）：\n創作：搜尋熱門店家，拍下影像、聲音、字卡等多模態素材。\n組織：前三秒放成品特寫再倒敘，套用既有的爆紅格式，就是 remix。\n風格：字卡配色、配樂、快節奏剪輯。\n記憶：知道素材存在哪、用標籤管理，就是資訊識讀。\n發表：選 Reels、加熱門音樂、再用限動轉發。\n連結作品：「大學·問」把 Podcast 剪成 IG 短影音，就是數位時代的組織（remix）。',
+p:['五綱名稱全部寫對','說出五綱是一個循環','每綱都有古典意義','每綱都有數位對應','例子五綱都有對到','連結課堂或作品']},
+
+{id:'history',name:'語藝發展脈絡',short:'發展脈絡',tag:'這個必考喔！老師說「會考題目之一」',
+b:['第五站：語藝發展脈絡，老師說是「會考題目之一」。',
+'一句話：語藝從「如何用語言說服人」，一路走到「如何用符號建構社會意義與認同」。',
+'六階段：\n① 古希臘：說服藝術、三大基石\n② 古羅馬：公共演說與公民教育\n③ 中世紀：宗教傳播\n④ 文藝復興至啟蒙：人文與理性\n⑤ 20 世紀新語藝：符號、論述、認同\n⑥ 21 世紀：數位與多模態',
+'啟蒙三取徑：\n認識論：用心理學重新理解語藝\n文學：語藝批評\n演說術：表達技術與聽眾心理',
+'為什麼「跌落神壇」：科學理性抬頭，口說不算；語藝被窄化成修辭比喻；二戰宣傳讓人怕語言洗腦。\n1950–60 年代柏克帶起新語藝，關注閱聽人與語藝情境，結合「語言建構真實」，擺脫雕蟲小技的污名。'],
+dq:'用一句話各說古希臘和 21 世紀的語藝核心問題。',
+da:'古希臘：如何透過語言說服他人？\n21 世紀：如何透過多模態與數位平台影響社會？',
+q:'請詳細說明語藝各時期的發展脈絡，並說明為什麼 20 世紀會轉向「新語藝」。',
+a:'概念：語藝從說服的技巧，發展成用符號建構社會意義與認同的學問。\n脈絡：古希臘重說服，亞里斯多德提出三大基石；古羅馬把演說當成公民與政治教育；中世紀語藝用於傳教，書寫藝術興起；文藝復興至啟蒙重視人文與理性，發展出認識論、文學、演說術三取徑；20 世紀出現新語藝，結合符號學與論述理論；21 世紀走向數位與多模態，文字、圖像、聲音共同形塑社會。\n轉向原因：科學與理性主義抬頭，口說被認為不可驗證；語藝被窄化成修辭比喻；二戰宣傳讓人反思語言宰制意識形態的力量。於是柏克等人興起新語藝，關注閱聽人與語藝情境，並接受語言建構真實的觀點。\n連結作品：「大學·問」在 IG 用影音圖文建構「熱情沒被接住」的意義，就是第六階段的實踐。',
+p:['六階段順序正確','每階段有說出重點或核心問題','提到啟蒙三取徑','跌落神壇的原因至少兩點','說出新語藝的特色（柏克、閱聽人、語言建構真實）','連結課堂或作品']},
+
+{id:'scholars',name:'理察、威佛、普若門',short:'新語藝學者',tag:'這個必考喔！理察：老師說「我就打算要考那個」',
+b:['第六站：三位新語藝學者一次搞定。理察的語意三角，老師說「我就打算要考那個」！',
+'理察：語藝是「使論述達成其目標的藝術」，說服只是功能之一，要從字的意義開始研究。\n語意三角：象徵（字）、意指／思考（經驗與情境）、指稱物（真實對象）。\n象徵和指稱物之間是間接的（底邊是虛線），中間要經過我們的經驗。',
+'威佛：終極名詞，不用解釋就能帶動好惡。\n上帝名詞：進步、科學\n魔鬼名詞：納粹、恐怖分子\n魅力名詞：自由、民主（沒有明確定義，卻有感召力）',
+'普若門：\n聽者：特定受眾 vs 普遍受眾，依說者的意圖區分\n呈現 presence：選一個重點，放到聽眾意識的中心\n共享 communion：建立共同性\n論辯以人為中心、結論是可能性；邏輯是計算、結論是確定的。',
+'老師的應用：30 秒短影音或梗圖，有沒有把重點「呈現」出來，就是 presence。'],
+dq:'用語意三角解釋：為什麼「回家」這個詞每個人感覺不一樣？',
+da:'象徵是「回家」兩個字，指稱物是某個實際的住所，但中間的意指是每個人的經驗：對住宿生是週末搭車回南部，對北漂上班族可能是過年才回得去。象徵和指稱物是間接相連的，意義來自文化與經驗，所以每個人感受不同。',
+q:'請說明理察的語意三角，以及威佛終極名詞的三種類型，各舉一例。',
+a:'理察：他反對以說服為語藝中心，把語藝定義為「使論述達成其目標的藝術」，要從字的意義開始研究。語意三角包含象徵（字詞）、意指（思考，即過去經驗與情境）與指稱物（真正被認知的對象）。意指與象徵是因果關係，象徵與指稱物則是間接的，所以同一個字，每個人因文化與經驗不同而有不同理解。例如課堂上用什麼字代表「愛情」，每組答案都不同。\n威佛：終極名詞是特定文化中最有權威、不容質疑的詞，不需解釋就能激發認同或排斥。上帝名詞如「進步」「科學」；魔鬼名詞如「詐騙集團」「恐怖分子」；魅力名詞如「自由」「民主」，沒有明確定義卻有感召力。\n連結作品：「教學熱情」對教授和學生的意指不同，所以「大學·問」先讓雙方說清楚自己理解的熱情是什麼。',
+p:['寫出理察對語藝的定義','語意三角三個點都對','說明象徵與指稱物是間接的','寫出終極名詞的定義','三類終極名詞各有例子','連結課堂或作品']},
+
+{id:'digital',name:'數位語藝與視覺語藝',short:'數位視覺',tag:'老師有打勾',
+b:['最後一站：數位語藝與視覺語藝，老師投影片有打勾。',
+'數位語藝三特徵：互動性、多模態、即時性。\n受眾從被動接收變成共同創作者，例如 YouTube 留言會影響下一支影片怎麼拍。另外還有全球性與跨文化性。',
+'視覺語藝兩個定義：\nAlbakry 與 Daimin（2014）：用圖像創造意義或建構論據的溝通形式。\nFoss：① 溝通性的文本（物件、圖像、行動）② 一種觀點（用語藝的角度看影像）。',
+'視覺隱喻：用有相似點的圖像代表人事物。\nLight Beer 把啤酒杯畫成燈泡；Nescafé 把咖啡杯畫成鬧鐘。'],
+dq:'舉一個視覺隱喻的例子並說明。',
+da:'防疫宣導把口罩畫成盾牌，利用盾牌「防護」的相似點，讓人一眼就理解戴口罩能保護自己，這就是用圖像建構論據。',
+q:'請說明數位語藝的特徵與視覺語藝的兩種定義，並舉一個社群上的例子分析。',
+a:'概念：數位語藝是把語藝理論用在數位文本與展演上，三大特徵是互動性、多模態、即時性，受眾成為積極參與者甚至共同創作者，也具有全球與跨文化性。視覺語藝方面，Albakry 與 Daimin 認為是用圖像創造意義或建構論據的溝通形式；Foss 則提出兩種定義：視覺語藝是溝通性的文本，也是一種用語藝看影像的觀點。\n舉例：一則反詐騙的 IG 輪播，用「釣魚鉤勾住手機」的圖當封面，是視覺隱喻；留言區網友分享自己被騙的經驗，官方再做成下一篇，展現互動性與受眾共同創作；圖文、音樂、字卡並用就是多模態。\n連結作品：我們 IG 專題的留言會影響下一則貼文怎麼做，受眾就是共同創作者。',
+p:['數位語藝三特徵都寫到','提到受眾是共同創作者','Albakry 與 Daimin 的定義','Foss 的兩種定義','有視覺隱喻或社群例子','連結課堂或作品']}
+];
+
+const MODES={30:{name:'30 分鐘',desc:'必考三站：語藝情境、柏克、公關個案',ids:['bitzer','burke','pr']},
+60:{name:'60 分鐘',desc:'再加語藝五綱、數位視覺語藝，共五站',ids:['bitzer','burke','pr','canon','digital']},
+120:{name:'2 小時',desc:'七站全走，猜題範圍一次刷完',ids:['bitzer','burke','pr','canon','history','scholars','digital']}};
+const CHEER=['學長姐跟你說：想不到就先寫概念，有寫就有分。','慢慢來，先把關鍵詞寫下來，再串成句子。','卡住了嗎？用「大學·問」當例子套套看！','你已經走到這裡了，很棒，再撐一下。','記得答題公式：概念 → 例子 → 連結作品。','不用寫得完美，寫出骨架就贏一半了。','深呼吸，你比你想的還會。'];
+const DONE=['這站拿下！','漂亮，又收一個章。','很穩喔，繼續保持。','你真的有在讀，給你拍拍手。'];
+
+const KEY='ryx-gift-v1';
+let st={mode:null,i:0,ph:0,n:0,ans:{},chk:{},done:[],log:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.mode!==undefined)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+const app=document.getElementById('app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ids=()=>MODES[st.mode].ids;
+const cur=()=>S.find(s=>s.id===ids()[st.i]);
+let idle=null,cheers=0;
+
+function home(){
+  clearInterval(idle);
+  app.innerHTML=`<div class="wrap home">
+  <div class="hero">${MOCHI}<div><h1>語藝學30分鐘大禮包</h1><p class="by">米糕製作</p></div></div>
+  <div class="b" style="max-width:100%">嗨，我是米糕！我會像聊天一樣帶你讀重點，看一題示範，再換你在框框裡寫申論題。寫完對照範例答案和評分要點，自己打勾就好。</div>
+  <p class="note">內容整理自老師上課與投影片，僅為猜題，不代表考試真的會這樣考。但認真刷一遍，對複習很有幫助！</p>
+  <p style="margin:18px 0 0;font-weight:700">今天有多少時間？</p>
+  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-m="${k}"><strong>${m.name}</strong><span>${m.desc}</span><span>建議完成時間 ${m.name}・${m.ids.length} 站</span></button>`).join('')}</div>
+  ${st.mode?`<button class="sec" id="resume" style="width:100%;margin-top:12px">繼續上次的進度（${MODES[st.mode].name}，第 ${Math.min(st.i+1,ids().length)} 站）</button>`:''}
+  <p class="small" style="text-align:center;margin-top:24px">進度只存在你這支手機上・米糕製作</p></div>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st={mode:b.dataset.m,i:0,ph:0,n:0,ans:{},chk:{},done:[],log:[]};save();run()});
+  const r=document.getElementById('resume');if(r)r.onclick=run;
+}
+
+function bub(t,me){return `<div class="row${me?' me':''}">${me?'':MOCHI}<div class="b">${t}</div></div>`}
+
+function run(){
+  if(st.i>=ids().length)return finish();
+  const s=cur();
+  const total=ids().length,pct=Math.round((st.i/total)*100);
+  let h='';
+  h+=`<div class="sys">第 ${st.i+1} / ${total} 站・${esc(s.name)}</div>`;
+  h+=bub(`<span class="tag">${esc(s.tag)}</span><br>${esc(s.b[0])}`);
+  for(let k=1;k<=Math.min(st.n,s.b.length-1);k++)h+=bub(esc(s.b[k]));
+  if(st.ph>=1){h+=bub(`先看一題示範：\n<b>${esc(s.dq)}</b>`);h+=bub(`<span class="small">範例答案</span>\n${esc(s.da)}`);}
+  if(st.ph>=2)h+=`<div class="row">${MOCHI}<div class="b q"><span class="tag">換你寫</span>\n<b>${esc(s.q)}</b>\n<span class="small">寫完按下面的按鈕對答案。</span></div></div>`;
+  (st.log[st.i]||[]).forEach(c=>h+=bub(esc(c)));
+  if(st.ph>=3){
+    if(st.ans[s.id])h+=bub(esc(st.ans[s.id]),true);
+    h+=bub(`<span class="small">範例答案（照老師公式寫的）</span>\n${esc(s.a)}`).replace('class="b"','class="b ans"');
+    h+=`<div class="row">${MOCHI}<div class="b chk" style="width:88%"><b>評分要點，有寫到就打勾：</b>${s.p.map((p,k)=>`<label><input type="checkbox" data-k="${k}" ${st.chk[s.id+k]?'checked':''}>${esc(p)}</label>`).join('')}</div></div>`;
+  }
+  let dock='';
+  if(st.ph===0){dock=st.n<s.b.length-1?`<div class="btns"><button class="pri" id="next">下一句</button><button class="sec" id="all">全部顯示</button></div>`:`<div class="btns"><button class="pri" id="go">看示範題</button></div>`}
+  else if(st.ph===1)dock=`<div class="btns"><button class="pri" id="go">換我寫</button></div>`;
+  else if(st.ph===2)dock=`<textarea id="ta" placeholder="在這裡寫你的答案：概念 → 例子 → 連結作品">${esc(st.ans[s.id]||'')}</textarea><div class="btns"><button class="sec" id="hint">我卡住了</button><button class="pri" id="go">寫完了，對答案</button></div>`;
+  else dock=`<div class="btns"><button class="sec" id="back">回首頁</button><button class="pri" id="go">${st.i+1<total?'蓋章，下一站':'蓋章，完成！'}</button></div>`;
+  app.innerHTML=`<header class="top"><div class="wrap"><button class="sec" id="home" style="min-height:40px;padding:4px 12px">首頁</button><b>語藝學30分鐘大禮包</b><span class="small">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></header><div class="wrap"><div class="chat">${h}</div></div><div class="dock"><div class="wrap">${dock}</div></div>`;
+  const $=i=>document.getElementById(i);
+  $('home').onclick=home;
+  if($('next'))$('next').onclick=()=>{st.n++;save();run();bottom()};
+  if($('all'))$('all').onclick=()=>{st.n=s.b.length-1;save();run();bottom()};
+  if($('back'))$('back').onclick=home;
+  app.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{st.chk[s.id+c.dataset.k]=c.checked;save()});
+  const ta=$('ta');
+  if(ta){ta.oninput=()=>{st.ans[s.id]=ta.value;save();last=Date.now()};startIdle()}else clearInterval(idle);
+  if($('hint'))$('hint').onclick=()=>{addLog(hintFor(s))};
+  if($('go'))$('go').onclick=()=>{
+    if(st.ph<3){
+      if(st.ph===2&&!(st.ans[s.id]||'').trim()){addLog('先寫幾個關鍵詞也好，寫完再對答案，記得比較牢喔！');return}
+      st.ph++;save();run();bottom();
+    }else{
+      if(!st.done.includes(s.id))st.done.push(s.id);
+      st.i++;st.ph=0;st.n=0;
+      if(st.i<total){st.log[st.i]=[DONE[st.i%DONE.length]+' 下一站來了。']}
+      save();run();window.scrollTo(0,0);
+    }
+  };
+}
+let last=Date.now();
+function hintFor(s){return '提示：先寫這幾個關鍵詞 → '+s.p.slice(0,3).join('、')+'。'}
+function addLog(t){(st.log[st.i]=st.log[st.i]||[]).push(t);save();const ta=document.getElementById('ta'),v=ta?ta.value:'';run();const t2=document.getElementById('ta');if(t2){t2.value=v}bottom()}
+let cs=-1;function startIdle(){clearInterval(idle);last=Date.now();if(cs!==st.i){cs=st.i;cheers=0}idle=setInterval(()=>{if(Date.now()-last>30000&&cheers<3){cheers++;last=Date.now();addLog(CHEER[(st.i*3+cheers)%CHEER.length])}},5000)}
+function bottom(){requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
+
+function finish(){
+  clearInterval(idle);
+  const got=ids().map(id=>S.find(s=>s.id===id));
+  app.innerHTML=`<div class="wrap" style="padding-top:28px"><div class="card">${MOCHI.replace('<svg','<svg style="width:110px"')}
+  <h2>你刷完 ${MODES[st.mode].name} 路線了！</h2>
+  <p>學長姐想跟你說：你已經把 ${got.length} 個重點從頭到尾寫過一遍，這比只看筆記有用很多。明天進考場，記得「概念 → 例子 → 連結作品」，有寫就有分。好好睡一覺，你可以的！</p>
+  <div class="stamps">${got.map(s=>`<div class="stamp">${esc(s.short)}</div>`).join('')}</div>
+  <p class="small">可以截圖這張卡，限動分享給還沒刷的同學。<br>內容整理自老師上課，僅為猜題，不代表實際考題。・米糕製作</p></div>
+  <div class="btns" style="display:flex;gap:8px;margin-top:16px"><button class="sec" style="flex:1" id="again">換一條路線</button></div></div>`;
+  document.getElementById('again').onclick=()=>{st.mode=null;save();home()};
+}
+
+const boot=d=>{if(d&&d.mode!==undefined)st=Object.assign(st,d);st.mode&&st.i>0?run():home()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(null);
+}
+</script>
+</body>
+</html>
