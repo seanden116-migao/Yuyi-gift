@@ -56,6 +56,12 @@ textarea{width:100%;min-height:130px;font-size:16px!important;line-height:1.6;fo
 .small{font-size:13px;color:var(--mute)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.row{animation:none}.bar i{transition:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{top:105%;transform:rotate(720deg) translateX(40px)}}
+.bounce{animation:bnc .9s ease-out 2}@keyframes bnc{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) scale(1.05)}70%{transform:translateY(0) scale(.97,1.03)}}
+.pop{opacity:0;animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes pop{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.cheer-big{font-size:26px;font-weight:700;color:var(--red);margin:4px 0;animation:pop .5s .2s cubic-bezier(.3,1.6,.5,1) both}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.bounce,.pop,.cheer-big{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -236,13 +242,14 @@ function addLog(t){(st.log[st.i]=st.log[st.i]||[]).push(t);save();const ta=docum
 let cs=-1;function startIdle(){clearInterval(idle);last=Date.now();if(cs!==st.i){cs=st.i;cheers=0}idle=setInterval(()=>{if(Date.now()-last>30000&&cheers<3){cheers++;last=Date.now();addLog(CHEER[(st.i*3+cheers)%CHEER.length])}},5000)}
 function bottom(){requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
 
+function confetti(){const c=['#c0392b','#e8b04a','#8a5a3c','#f3d9a4','#e57f7f'];const box=document.createElement('div');box.className='confetti';for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=c[i%c.length];e.style.animationDelay=Math.random()*.8+'s';e.style.animationDuration=2+Math.random()*1.5+'s';e.style.transform='rotate('+Math.random()*360+'deg)';box.appendChild(e)}document.body.appendChild(box);setTimeout(()=>box.remove(),4500)}
 function finish(){
-  clearInterval(idle);
+  clearInterval(idle);setTimeout(confetti,50);
   const got=ids().map(id=>S.find(s=>s.id===id));
-  app.innerHTML=`<div class="wrap" style="padding-top:28px"><div class="card">${MOCHI.replace('<svg','<svg style="width:110px"')}
+  app.innerHTML=`<div class="wrap" style="padding-top:28px"><div class="card"><div class="bounce">${MOCHI.replace('<svg','<svg style="width:110px"')}</div>
   <h2>你刷完 ${MODES[st.mode].name} 路線了！</h2>
-  <p>學長姐想跟你說：你已經把 ${got.length} 個重點從頭到尾寫過一遍，這比只看筆記有用很多。明天進考場，記得「概念 → 例子 → 連結作品」，有寫就有分。好好睡一覺，你可以的！</p>
-  <div class="stamps">${got.map(s=>`<div class="stamp">${esc(s.short)}</div>`).join('')}</div>
+  <p class="cheer-big">恭喜你！🎉</p><p>你把 ${got.length} 個重點都寫過一遍了，明天考試加油！</p>
+  <div class="stamps">${got.map((s,i)=>`<div class="stamp pop" style="animation-delay:${.5+i*.25}s">${esc(s.short)}</div>`).join('')}</div>
   <p class="small">可以截圖這張卡，限動分享給還沒刷的同學。<br>內容整理自老師上課，僅為猜題，不代表實際考題。・米糕製作</p></div>
   <div class="btns" style="display:flex;gap:8px;margin-top:16px"><button class="sec" style="flex:1" id="again">換一條路線</button></div></div>`;
   document.getElementById('again').onclick=()=>{st.mode=null;save();home()};
