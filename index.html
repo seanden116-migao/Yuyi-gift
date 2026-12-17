@@ -32,7 +32,7 @@ header.top b{font-size:16px;flex:1}
 .mode strong{font-size:20px;color:var(--brown)}
 .mode span{display:block;font-size:15px;color:var(--mute)}
 .chat{display:flex;flex-direction:column;gap:10px;padding-bottom:150px}
-.row{display:flex;gap:8px;align-items:flex-end;animation:pop .2s ease-out}
+.row{display:flex;gap:8px;align-items:flex-end}.row.new{animation:pop .2s ease-out}
 .row svg{width:38px;flex:none}
 .b{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%;white-space:pre-line}
 .row.me{justify-content:flex-end}
@@ -59,8 +59,8 @@ textarea{width:100%;min-height:130px;font-size:16px!important;line-height:1.6;fo
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{top:105%;transform:rotate(720deg) translateX(40px)}}
 .bounce{animation:bnc .9s ease-out 2}@keyframes bnc{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) scale(1.05)}70%{transform:translateY(0) scale(.97,1.03)}}
-.pop{opacity:0;animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes pop{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
-.cheer-big{font-size:26px;font-weight:700;color:var(--red);margin:4px 0;animation:pop .5s .2s cubic-bezier(.3,1.6,.5,1) both}
+.pop{opacity:0;animation:stampin .45s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes stampin{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.cheer-big{font-size:26px;font-weight:700;color:var(--red);margin:4px 0;animation:cheerin .5s .2s cubic-bezier(.3,1.6,.5,1) both}@keyframes cheerin{from{opacity:0;transform:scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.bounce,.pop,.cheer-big{animation:none;opacity:1}}
 </style>
 </head>
@@ -240,7 +240,8 @@ let last=Date.now();
 function hintFor(s){return '提示：先寫這幾個關鍵詞 → '+s.p.slice(0,3).join('、')+'。'}
 function addLog(t){(st.log[st.i]=st.log[st.i]||[]).push(t);save();const ta=document.getElementById('ta'),v=ta?ta.value:'';run();const t2=document.getElementById('ta');if(t2){t2.value=v}bottom()}
 let cs=-1;function startIdle(){clearInterval(idle);last=Date.now();if(cs!==st.i){cs=st.i;cheers=0}idle=setInterval(()=>{if(Date.now()-last>30000&&cheers<3){cheers++;last=Date.now();addLog(CHEER[(st.i*3+cheers)%CHEER.length])}},5000)}
-function bottom(){requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
+function markNew(){const r=document.querySelectorAll('.row');const n=r.length;if(n>(window._rc||0)&&r[n-1])r[n-1].classList.add('new');window._rc=n}
+function bottom(){markNew();requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}
 
 function confetti(){const c=['#c0392b','#e8b04a','#8a5a3c','#f3d9a4','#e57f7f'];const box=document.createElement('div');box.className='confetti';for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=c[i%c.length];e.style.animationDelay=Math.random()*.8+'s';e.style.animationDuration=2+Math.random()*1.5+'s';e.style.transform='rotate('+Math.random()*360+'deg)';box.appendChild(e)}document.body.appendChild(box);setTimeout(()=>box.remove(),4500)}
 function finish(){
