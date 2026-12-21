@@ -66,7 +66,13 @@ h2{font-size:20px;margin:22px 0 8px}
 .box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .box.q{border-color:var(--brown)}
 .pt{margin:0 0 10px}.pt:last-child{margin:0}.pt b{display:inline-block;background:var(--brown2);color:var(--brown);border-radius:6px;padding:0 8px;font-size:14px;margin-bottom:2px}.pt span{display:block}
-details summary{cursor:pointer;font-weight:700;color:var(--brown);min-height:44px;display:flex;align-items:center}
+details summary{list-style:none;cursor:pointer;font-weight:700;color:var(--brown);min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--brown2);border:2px solid var(--brown);border-radius:12px;padding:8px 14px;box-shadow:0 4px 0 #c9ab8e;-webkit-tap-highlight-color:transparent}
+details summary::-webkit-details-marker{display:none}
+details summary:active{transform:translateY(3px);box-shadow:none}
+details summary:after{content:'點開 ▼';flex:none;font-size:13px;background:var(--brown);color:#fff;border-radius:999px;padding:3px 10px}
+details[open] summary:after{content:'收起 ▲'}
+details[open] summary{margin-bottom:12px}
+details.box{padding:10px}
 /* dock */
 .dock{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
 .dock .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
@@ -327,7 +333,7 @@ function station(){
  app.innerHTML=topbar(s)+`<div class="wrap">
  <div class="row new"><div class="av">米糕</div><div class="b"><span class="tag">${esc(s.tag)}</span>\n${esc(s.learn)}</div></div>
  ${s.pts.map((x,i)=>`<div class="row new" style="animation-delay:${i*60}ms"><div class="av">米糕</div><div class="b"><span class="k">${esc(x[0])}</span>${esc(x[1])}</div></div>`).join('')}
- <details class="box"><summary>看一題示範（先想 10 秒再點開）</summary><p><b>${esc(s.demo.q)}</b></p>${fmt(s.demo.a)}</details>
+ <p class="small" style="margin:16px 2px -6px">看完重點，先想 10 秒再點開示範。</p><details class="box"><summary>看一題示範</summary><p><b>${esc(s.demo.q)}</b></p>${fmt(s.demo.a)}</details>
  </div><div class="dock"><div class="in"><button class="sec" id="back">← 首頁</button><button class="pri" id="go">${p.ans?'繼續寫答案':'讀完了，換我寫'} ▶</button></div></div>`;
  bindTop();document.getElementById('go').onclick=()=>go({v:'write',id:s.id});document.getElementById('back').onclick=()=>go({v:'home'});
 }
@@ -337,7 +343,7 @@ function write(){
  const s=byId(view.id),p=sp(s.id);
  const hints=s.task.hints.slice(0,p.hint).map(h=>`<div class="hint">${esc(h)}</div>`).join('');
  app.innerHTML=topbar(s,'寫答案：'+s.n)+`<div class="wrap">
- <div class="wq"><details class="box q" open><summary>題目（點一下收合）</summary><b>${esc(s.task.q)}</b><div class="small">${COURSE.formula}</div></details></div>
+ <div class="wq"><details class="box q" open><summary>題目</summary><b>${esc(s.task.q)}</b><div class="small">${COURSE.formula}</div></details></div>
  ${hints}<button class="sec" id="hint" style="width:100%;margin:8px 0" ${p.hint<3?'':'disabled'}>${p.hint<3?`給我提示（已看 ${p.hint}/3）`:'提示都看完了'}</button><div id="cheer"></div>
  <textarea id="ta" placeholder="定義 → 概念連結 → 具體案例">${esc(p.ans)}</textarea>
  <div class="meta"><span id="cnt">${p.ans.length} 字</span><span id="sv">自動存檔中</span></div>
