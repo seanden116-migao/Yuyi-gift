@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>組織溝通30分鐘大禮包</title>
+<style>
+:root{--bg:#faf6ee;--card:#fff;--ink:#2b2420;--mute:#7a6e64;--brown:#8a5a3b;--brown2:#f1e4d3;--red:#b23a3a;--gold:#d9a441;--green:#4f8a5b;--line:#e8dfd2}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.pri{background:var(--brown);color:#fff;font-weight:700}
+.ghost{background:transparent;color:var(--brown);padding:8px 6px;min-height:40px;font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 140px}
+.small{font-size:13px;color:var(--mute)}
+h1{font-size:30px;line-height:1.2;margin:8px 0 2px}
+h2{font-size:20px;margin:22px 0 8px}
+.note{font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px}
+.top b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{max-width:720px;margin:0 auto;display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto}
+.dot{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;font-size:13px;font-weight:700;background:var(--line);color:var(--mute)}
+.dot.seen{background:var(--brown2);color:var(--brown)}.dot.done{background:var(--gold);color:#fff}.dot.cur{outline:3px solid var(--brown);outline-offset:1px}.dot.off{opacity:.35}
+/* resume card */
+.resume{display:block;width:100%;text-align:start;background:var(--brown);color:#fff;border-radius:18px;padding:16px;margin:14px 0}
+.resume small{display:block;opacity:.85;font-size:14px}.resume strong{font-size:19px}
+/* routes */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.route{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:10px 6px;text-align:center;line-height:1.3}
+.route strong{display:block;font-size:18px;color:var(--brown)}.route span{font-size:12px;color:var(--mute)}
+.route.on{border-color:var(--brown);background:var(--brown2)}
+.routeinfo{font-size:15px;margin:10px 2px 0}
+/* path */
+.path{position:relative;margin:8px 0 0;padding-left:8px}
+.path:before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:4px;background:var(--line);border-radius:4px}
+.stop{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:transparent;color:var(--ink);padding:8px 0;min-height:64px}
+.node{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:3px solid var(--line);color:var(--mute);z-index:1}
+.stop.seen .node{border-color:var(--brown);color:var(--brown)}
+.stop.done .node{background:var(--gold);border-color:var(--gold);color:#fff}
+.stop.off{opacity:.45}
+.stop.inroute .node{box-shadow:0 0 0 4px var(--brown2)}
+.stop .t{display:block;font-weight:700;line-height:1.35}.stop .s{display:block;font-size:13px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;margin-inline-start:6px;vertical-align:2px}
+.b-weak{background:#f6dcdc;color:var(--red)}.b-ok{background:#f5ead2;color:#8a6a1e}.b-good{background:#dcebdc;color:var(--green)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tool{background:var(--card);border:2px solid var(--line);color:var(--ink);text-align:start;padding:12px}
+.tool strong{display:block;color:var(--brown)}.tool span{font-size:13px;color:var(--mute)}
+/* chat */
+.row{display:flex;gap:8px;align-items:flex-end;margin:8px 0}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brown2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--brown)}
+.b{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%;white-space:pre-line}
+.b .k{display:block;font-weight:700;color:var(--brown);margin-bottom:2px}
+.row.me{justify-content:flex-end}.row.me .b{background:var(--brown);color:#fff;border:0;border-radius:16px 16px 4px 16px}
+.new{animation:pop .25s ease-out both}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;margin-bottom:4px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.box.q{border-color:var(--brown)}
+.pt{margin:0 0 10px}.pt:last-child{margin:0}.pt b{display:inline-block;background:var(--brown2);color:var(--brown);border-radius:6px;padding:0 8px;font-size:14px;margin-bottom:2px}.pt span{display:block}
+details summary{cursor:pointer;font-weight:700;color:var(--brown);min-height:44px;display:flex;align-items:center}
+/* dock */
+.dock{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.dock .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.dock .in .pri{flex:1}
+/* write */
+.wq{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.wq .box{margin:0}
+textarea{width:100%;min-height:46vh;font-size:16px!important;line-height:1.7;font-family:inherit;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:6px 2px}
+.hint{background:#fff8e8;border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;white-space:pre-line}
+/* review */
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.chk input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--brown)}
+.score{font-size:22px;font-weight:700;color:var(--brown)}
+.conf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.conf button{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:8px 4px;font-size:15px}
+.conf button.on{border-color:var(--brown);background:var(--brown2);font-weight:700}
+/* finish */
+.card{background:var(--card);border:2px solid var(--brown);border-radius:20px;padding:22px;text-align:center;margin-top:18px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.stamp{width:64px;height:64px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:12px;font-weight:700;transform:rotate(-8deg);text-align:center;line-height:1.2;padding:4px;animation:stampin .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stampin{from{opacity:0;transform:scale(2) rotate(-8deg)}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;font-size:14px;z-index:9;animation:pop .2s}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red)}
+@media(prefers-reduced-motion:reduce){.new,.stamp,.toast{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ===== 內容資料（換課時只要改這一段） =====
+const COURSE={title:'組織溝通30分鐘大禮包',by:'米糕製作',
+ disclaimer:'內容整理自老師上課投影片，僅為猜題，不代表考試一定這樣考。',
+ formula:'老師指定的答題公式：定義＋概念連結＋具體案例'};
+const S=[
+{id:'def',n:'組織溝通的定義與功用',min:8,ready:false},
+{id:'approach',n:'取徑：古典、人際、人資、系統',min:12,ready:false},
+{id:'culture',sh:'洋蔥模型',n:'組織文化：Schein 洋蔥模型',min:15,ready:true,type:'申論',
+ tag:'老師打勾，例子還寫了「世新大學？」',
+ learn:'你會寫：Schein 三層次＋用洋蔥模型分析一個組織',
+ pts:[
+ ['一句話','組織文化像洋蔥，外層看得見，越往內越理所當然、越看不見，但最核心的那層決定一切。'],
+ ['第一層 人造品（Artifacts）＝洋蔥皮','看得見的人造物、創造物和行為：建築物、技術、穿著、稱呼、傳播行為、口頭禪、儀式（Google 溜滑梯、王品熱情問候）。看得見，但不一定看得懂。'],
+ ['第二層 信奉與擁護的價值觀＝洋蔥肉','多能意識得到：hard-working、人性管理、公司標語、策略目標、行為準則（「把員工當家人」）。要檢查說的和做的是否一致，否則只是口號。'],
+ ['第三層 基本假設＝洋蔥心','理所當然、看不見、沒人質疑的潛規則：人性、人類關係、真理、對時間的認知、權威服從。決定組織的靈魂，不改變它，文化改革終將失敗。'],
+ ['老師的核心啟示','不懂「基本假設」就無法看懂「人造品」；想看懂組織溝通，要層層剝開潛規則。'],
+ ['小提醒','投影片年份寫過 1985 和 1992，不確定就只寫 Schein。課本 p.58。']],
+ demo:{q:'用洋蔥模型看一間連鎖手搖飲店。',a:'人造品：統一制服、店員喊「歡迎光臨」、一樣的杯子設計。\n價值觀：官網寫「用心做好每一杯」。\n基本假設：「顧客永遠是對的」，所以店員遇到奧客也只能忍。\n連結：價值觀說用心，基本假設卻讓員工只能忍，三層不一致時，口號就只是口號。'},
+ task:{q:'請說明 Schein 的組織文化三層次（洋蔥模型），並選世新大學或你熟悉的一個組織，逐層分析。',
+ a:'定義：Schein 把組織文化分成三個層次，像剝洋蔥一樣由外而內。第一層是看得見的人造品，例如建築、穿著、儀式；第二層是信奉與擁護的價值觀，多半意識得到，例如公司標語和行為準則；第三層是基本假設，理所當然、看不見，卻決定組織的靈魂。\n概念連結：三層會互相影響。老師的啟示是，不懂基本假設就看不懂人造品；而價值觀要和實際行為一致，否則只是口號。\n具體案例：以台灣大哥大永續發展部為例，人造品是官網的永續組織架構圖和對外的永續報告書；價值觀是公司公開宣稱的永續目標；基本假設可以從部門主管 Sky 的訪談看出來：7 人的部門要推動 8,000 多人的集團，背後的假設是「永續是每個部門都要負責的事」。如果各部門不接受這個假設，報告書再漂亮也只是第一層的人造品。',
+ rub:['寫出三層名稱：人造品、價值觀、基本假設','每層寫到特徵：看得見／意識得到／理所當然','每層各有一個例子','寫到三層互相影響，或「說的和做的要一致」','案例三層都有對到','照「定義＋概念連結＋具體案例」寫'],
+ hints:['關鍵詞：人造品、信奉的價值觀、基本假設、洋蔥皮／肉／心','骨架：\n① 定義三層\n② 概念連結：三層互相影響、宣稱和實際要一致\n③ 案例：同一個組織，逐層各舉一個例子','第一句可以這樣開：「Schein 將組織文化分為三個層次，像剝洋蔥一樣由外而內……」']}},
+{id:'structure',n:'組織結構：事業部結構',min:8,ready:false},
+{id:'channel',n:'傳播結構：管道與網絡',min:8,ready:false},
+{id:'flow',sh:'溝通四方向',n:'正式溝通四方向',min:15,ready:true,type:'申論',
+ tag:'四張投影片全部打勾',
+ learn:'你會寫：下行、上行、平行、斜向的定義和各自的問題',
+ pts:[
+ ['（i）下行溝通','管理者從上往下的傳播，例如會議、面談。內容是工作指令、組織文化、制度、任務指派；功能是政令佈達、激勵士氣、建立共識。\n問題：訊息經過許多層級，常會漏失、扭曲或被下屬忽視。'],
+ ['（ii）上行溝通','下屬向上級主管溝通，就是「下情上達」。內容是執行工作、解決問題、意見與回饋；方式有書面公文簽稿和口頭。\n問題：官僚文化養成「少說少錯」，或上級只想給訊息、不想聽回饋。'],
+ ['（iii）平行溝通','兩類：同部門同事間（交換資訊、解決問題、社交）；不同部門同層級間（跨部門整合協調）。功能是協調合作、激勵士氣、解決衝突。\n問題：本位主義讓跨部門溝通費時費力，要善用說服與協調。'],
+ ['（IV）斜向溝通','不同部門、不同層級間的溝通，又叫越級或交叉溝通。三種形式：品管圈（QCC）、點陣設計（lattice designs，非階層團隊）、異階層式（heterarchies，水平對等的自主團隊）。'],
+ ['背法','下行怕「漏」，上行怕「不敢說」，平行怕「本位主義」，斜向記「三種團隊」。']],
+ demo:{q:'學生會要把「期末考週圖書館延長開放」通知全體幹部，這是哪個方向？可能出什麼問題？',a:'這是下行溝通：會長在幹部會議上布達。\n問題：消息經過部長、組員一層層轉，最後可能變成「圖書館整晚開」，這就是訊息漏失和扭曲。\n改善：直接發一份書面公告，再請幹部回報有沒有疑問，補上一點上行溝通。'},
+ task:{q:'請說明組織中正式溝通的四個方向，各自可能遇到的問題，並用一個組織實例說明。',
+ a:'定義：正式溝通依方向分四種。下行是管理者由上往下傳達指令與文化；上行是下屬向主管下情上達；平行是同部門同事之間，或不同部門同層級之間的整合協調；斜向是不同部門、不同層級之間的越級溝通，形式有品管圈、點陣設計和異階層式團隊。\n概念連結：每個方向都有風險。下行經過層級容易漏失扭曲；上行在官僚文化中容易「少說少錯」；平行會遇到本位主義；所以溝通者都需要說服與協調的能力。\n具體案例：台灣大哥大永續發展部要各事業群交永續資料，這是跨部門的平行溝通，最大的難題是本位主義，因為其他部門不一定覺得永續是自己的事；部門再把成果上報永續委員會與董事會，則是上行溝通。這也是我們小組的結論：個人專業決定起點，跨部門協作決定影響力。',
+ rub:['四個方向名稱與定義都寫到','下行的問題：漏失、扭曲、被忽視','上行的問題：少說少錯、上級不想聽','平行的問題：本位主義','斜向至少寫出一種形式','有組織實例，並連到說服與協調'],
+ hints:['關鍵詞：下行、上行（下情上達）、平行（本位主義）、斜向（越級／交叉）','骨架：\n① 四方向各一句定義\n② 概念連結：每個方向的問題，都需要說服與協調\n③ 案例：同一個組織，找出至少兩個方向','第一句可以這樣開：「組織中的正式溝通，依訊息流動的方向可分為下行、上行、平行與斜向四種……」']}},
+{id:'assim',n:'同化過程：社會化與個人化',min:10,ready:false},
+{id:'emotion',sh:'情緒勞動',n:'情緒勞動',min:8,ready:true,type:'簡答',
+ tag:'老師打勾',
+ learn:'你會寫：情緒勞動的定義＋一個職業例子',
+ pts:[
+ ['定義','某些工作中，組織會要求員工呈現出某些情緒，以符合其工作角色。（Emotional labor）'],
+ ['關鍵句','當員工必須為了工作要求而壓抑或改變自己真實的感覺時，情緒也變成了一種勞動。'],
+ ['投影片的例子','安寧病房護理人員、服務業、第一線工作人員、空服員。'],
+ ['可以連結','王品的「熱情問候」是文化的第一層人造品，背後要員工付出的就是情緒勞動。']],
+ demo:{q:'便利商店店員算不算情緒勞動？',a:'算。店員被要求對每位客人微笑、說「歡迎光臨」，就算剛被客人兇過，也要壓下不開心，繼續親切服務。為了工作壓抑真實感覺，這份情緒就變成一種勞動。'},
+ task:{q:'什麼是情緒勞動（Emotional labor）？請舉一個例子說明。',
+ a:'定義：情緒勞動是指在某些工作中，組織要求員工呈現特定情緒，以符合工作角色。當員工必須為了工作要求而壓抑或改變自己真實的感覺時，情緒就成為一種勞動。\n例子：空服員遇到亂流或難纏的乘客，自己也會緊張或生氣，但仍要保持微笑、語氣溫和地安撫乘客，這就是為了工作角色壓抑真實感受。',
+ rub:['寫出：組織要求員工呈現特定情緒，以符合工作角色','寫出：壓抑或改變真實感覺，情緒就變成勞動','舉出一個職業例子','說明例子中壓抑了什麼感覺'],
+ hints:['關鍵詞：工作角色、壓抑、真實感覺、勞動','骨架：定義一句 → 關鍵句一句 → 例子兩句（什麼工作、壓抑了什麼）','第一句可以這樣開：「情緒勞動是指在某些工作中，組織會要求員工……」']}},
+{id:'pr',n:'內部與外部公共傳播',min:8,ready:false},
+{id:'crisis',n:'組織危機時的公共傳播',min:12,ready:false},
+{id:'company',n:'綜合題：我們一起開公司',min:20,ready:false}
+];
+const ROUTES={
+ 30:{n:'30 分鐘',d:'申論最可能考的核心',ids:['culture','flow','company']},
+ 60:{n:'1 小時',d:'再加取徑、同化、情緒勞動',ids:['culture','flow','company','approach','assim','emotion']},
+ 120:{n:'2 小時',d:'全部站點走完',ids:S.map(s=>s.id)}};
+const CHEER=['先寫定義，有寫就有分。','卡住就按「給我提示」，一次一層。','用台灣大哥大當例子套套看！','你已經走到這裡了，再撐一下。'];
+
+// ===== 進度：以「站」為單位存，換路線不清空 =====
+const KEY='zuzhi-gift-v1';
+let P={route:'30',st:{},last:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.st)P=Object.assign(P,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const sp=id=>(P.st[id]=P.st[id]||{seen:false,ans:'',chk:{},conf:0,done:false,hint:0});
+const byId=id=>S.find(s=>s.id===id);
+const routeIds=r=>ROUTES[r].ids.filter(id=>byId(id).ready);
+const nextIn=r=>routeIds(r).find(id=>!sp(id).done);
+const leftMin=r=>routeIds(r).filter(id=>!sp(id).done).reduce((a,id)=>a+byId(id).min,0);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+let view={v:'home'},timer=null,idle=null;
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function go(v){clearInterval(timer);clearInterval(idle);view=v;if(v.id){P.last={id:v.id,v:v.v};save()}render();window.scrollTo(0,0)}
+function fmt(t){return esc(t).split('\n').map(l=>{const m=l.match(/^([^：]{1,8})：(.*)$/);return m?`<div class="pt"><b>${m[1]}</b><span>${m[2]}</span></div>`:`<div class="pt"><span>${l}</span></div>`}).join('')}
+function badge(id){const c=sp(id).conf;return c===1?'<span class="badge b-weak">還不會</span>':c===2?'<span class="badge b-ok">有點會</span>':c===3?'<span class="badge b-good">很穩</span>':''}
+function status(id){const p=sp(id);return p.done?'done':(p.seen||p.ans)?'seen':''}
+
+function render(){clearInterval(timer);clearInterval(idle);({home,station,write,review,finish,mock})[view.v]()}
+
+// ----- 首頁：站點路徑 -----
+function home(){
+ const r=P.route,ids=routeIds(r),done=ids.filter(id=>sp(id).done).length,nx=nextIn(r);
+ const weak=S.filter(s=>s.ready&&sp(s.id).conf===1);
+ const last=P.last&&byId(P.last.id);
+ let resume='';
+ if(last&&!sp(last.id).done){const step=P.last.v==='write'?'寫答案':P.last.v==='review'?'對答案':'讀重點';resume=`<button class="resume" id="resume"><small>繼續上次</small><strong>${esc(last.n)}</strong><small>停在：${step}</small></button>`}
+ else if(nx){resume=`<button class="resume" id="resume"><small>${done?'接著做':'從這裡開始'}</small><strong>${esc(byId(nx).n)}</strong><small>${ROUTES[r].n}路線 第 ${ids.indexOf(nx)+1} 站</small></button>`}
+ app.innerHTML=`<div class="wrap">
+ <h1>${COURSE.title}</h1><div class="small">${COURSE.by}・試用版</div>
+ <p class="note">${COURSE.disclaimer}<br><b>${COURSE.formula}</b></p>
+ ${resume}
+ <h2>今天有多少時間？</h2>
+ <div class="routes">${Object.entries(ROUTES).map(([k,o])=>`<button class="route${k===r?' on':''}" data-r="${k}"><strong>${o.n}</strong><span>${o.d}</span></button>`).join('')}</div>
+ <p class="routeinfo">${done===ids.length&&ids.length?`這條路線 ${ids.length} 站都完成了！`:`已完成 ${done} / ${ids.length} 站，大約還要 ${leftMin(r)} 分鐘。做過的站會自動跳過。`}</p>
+ ${weak.length?`<h2>再練一次</h2>${weak.map(s=>`<button class="stop" data-s="${s.id}"><span class="node">!</span><span><span class="t">${esc(s.n)}</span><span class="s">你標了「還不會」</span></span></button>`).join('')}`:''}
+ <h2>全部站點</h2>
+ <div class="path">${S.map((s,i)=>{const inr=ROUTES[r].ids.includes(s.id);return `<button class="stop ${status(s.id)}${s.ready?'':' off'}${inr?' inroute':''}" data-s="${s.id}" ${s.ready?'':'aria-disabled="true"'}><span class="node">${sp(s.id).done?'✓':i+1}</span><span><span class="t">${esc(s.n)}${badge(s.id)}</span><span class="s">${s.ready?`${s.type}・約 ${s.min} 分鐘${inr?'・在你的路線裡':''}`:'下一版加入'}</span></span></button>`}).join('')}</div>
+ <h2>工具</h2>
+ <div class="tools"><button class="tool" id="mock"><strong>模擬考</strong><span>隨機抽一題、計時、不看重點</span></button><button class="tool" id="copy"><strong>帶走我的答案</strong><span>全部答案複製起來備份</span></button></div>
+ <p class="small" style="text-align:center;margin-top:24px">進度存在這支手機的瀏覽器裡・${COURSE.by}</p></div>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{P.route=b.dataset.r;save();const n=nextIn(P.route);toast(n?`已保留進度，從「${byId(n).n}」接著做`:'這條路線都做完了');render()});
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=byId(b.dataset.s);if(!s.ready){toast('這站下一版加入');return}go({v:'station',id:s.id})});
+ const rs=document.getElementById('resume');if(rs)rs.onclick=()=>{if(last&&!sp(last.id).done)go({v:P.last.v,id:last.id});else go({v:'station',id:nx})};
+ document.getElementById('mock').onclick=()=>{const pool=S.filter(s=>s.ready);const s=pool[Math.floor(Math.random()*pool.length)];go({v:'mock',id:s.id,t0:Date.now()})};
+ document.getElementById('copy').onclick=copyAll;
+}
+function topbar(s,title){
+ const ids=routeIds(P.route);
+ return `<div class="top"><div class="in"><button class="ghost" id="home">← 首頁</button><b>${esc(title||s.n)}</b></div>
+ <div class="dots">${S.map((x,i)=>`<button class="dot ${status(x.id)}${x.id===s.id?' cur':''}${x.ready?'':' off'}" data-j="${x.id}" aria-label="${esc(x.n)}">${sp(x.id).done?'✓':i+1}</button>`).join('')}</div></div>`}
+function bindTop(){document.getElementById('home').onclick=()=>go({v:'home'});app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const s=byId(b.dataset.j);if(!s.ready){toast('這站下一版加入');return}go({v:'station',id:s.id})})}
+
+// ----- 站內：重點（聊天泡泡）＋示範 -----
+function station(){
+ const s=byId(view.id),p=sp(s.id);p.seen=true;save();
+ app.innerHTML=topbar(s)+`<div class="wrap">
+ <div class="row new"><div class="av">米糕</div><div class="b"><span class="tag">${esc(s.tag)}</span>\n${esc(s.learn)}</div></div>
+ ${s.pts.map((x,i)=>`<div class="row new" style="animation-delay:${i*60}ms"><div class="av">米糕</div><div class="b"><span class="k">${esc(x[0])}</span>${esc(x[1])}</div></div>`).join('')}
+ <details class="box"><summary>看一題示範（先想 10 秒再點開）</summary><p><b>${esc(s.demo.q)}</b></p>${fmt(s.demo.a)}</details>
+ </div><div class="dock"><div class="in"><button class="pri" id="go">${p.ans?'繼續寫我的答案':'換我寫'}（${s.type}）</button></div></div>`;
+ bindTop();document.getElementById('go').onclick=()=>go({v:'write',id:s.id});
+}
+
+// ----- 作答：整頁、題目固定在上方、自動存 -----
+function write(){
+ const s=byId(view.id),p=sp(s.id);
+ const hints=s.task.hints.slice(0,p.hint).map(h=>`<div class="hint">${esc(h)}</div>`).join('');
+ app.innerHTML=topbar(s,'寫答案：'+s.n)+`<div class="wrap">
+ <div class="wq"><details class="box q" open><summary>題目（點一下收合）</summary><b>${esc(s.task.q)}</b><div class="small">${COURSE.formula}</div></details></div>
+ ${hints}<div id="cheer"></div>
+ <textarea id="ta" placeholder="定義 → 概念連結 → 具體案例">${esc(p.ans)}</textarea>
+ <div class="meta"><span id="cnt">${p.ans.length} 字</span><span id="sv">自動存檔中</span></div>
+ </div><div class="dock"><div class="in"><button class="ghost" id="hint">${p.hint<3?`給我提示（${p.hint}/3）`:'提示用完了'}</button><button class="pri" id="go">寫完了，對答案</button></div></div>`;
+ bindTop();
+ const ta=document.getElementById('ta'),cnt=document.getElementById('cnt'),sv=document.getElementById('sv');let last=Date.now(),cheers=0;
+ ta.oninput=()=>{p.ans=ta.value;save();cnt.textContent=ta.value.length+' 字';sv.textContent='已存檔';last=Date.now()};
+ idle=setInterval(()=>{const ch=document.getElementById('cheer');if(!ch){clearInterval(idle);return}if(Date.now()-last>30000&&cheers<2){ch.innerHTML=`<div class="row new"><div class="av">米糕</div><div class="b">${esc(CHEER[(cheers+S.indexOf(s))%CHEER.length])}</div></div>`;cheers++;last=Date.now()}},5000);
+ document.getElementById('hint').onclick=()=>{if(p.hint<3){p.hint++;save();render()}};
+ document.getElementById('go').onclick=()=>{if(!p.ans.trim()){toast('先寫幾個關鍵詞也好！');return}go({v:'review',id:s.id})};
+}
+
+// ----- 對答案：我的答案 vs 範例、評分要點自動算分、自評信心 -----
+function review(){
+ const s=byId(view.id),p=sp(s.id),n=s.task.rub.length;
+ const got=()=>s.task.rub.filter((_,k)=>p.chk[k]).length;
+ app.innerHTML=topbar(s,'對答案：'+s.n)+`<div class="wrap">
+ <details class="box"><summary>我的答案（${p.ans.length} 字）</summary><div style="white-space:pre-line">${esc(p.ans)}</div></details>
+ <div class="box"><span class="tag">範例答案</span>${fmt(s.task.a)}</div>
+ <div class="box chk"><b>評分要點，有寫到就打勾</b>${s.task.rub.map((r,k)=>`<label><input type="checkbox" data-k="${k}" ${p.chk[k]?'checked':''}>${esc(r)}</label>`).join('')}
+ <p class="score" id="sc">${got()} / ${n}</p></div>
+ <div class="box"><b>這題你覺得自己？</b><div class="conf">${['還不會','有點會','很穩'].map((t,i)=>`<button data-c="${i+1}" class="${p.conf===i+1?'on':''}">${t}</button>`).join('')}</div><div class="small" style="margin-top:6px">選「還不會」會放進首頁的「再練一次」。</div></div>
+ </div><div class="dock"><div class="in"><button class="ghost" id="re">改我的答案</button><button class="pri" id="go">蓋章，下一站</button></div></div>`;
+ bindTop();
+ app.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{p.chk[c.dataset.k]=c.checked;save();document.getElementById('sc').textContent=got()+' / '+n});
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{p.conf=+b.dataset.c;save();app.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
+ document.getElementById('re').onclick=()=>go({v:'write',id:s.id});
+ document.getElementById('go').onclick=()=>{if(!p.conf){toast('先選一下你覺得自己會不會');return}p.done=true;save();const nx=nextIn(P.route);if(nx){toast('蓋章！下一站來了');go({v:'station',id:nx})}else go({v:'finish'})};
+}
+
+// ----- 完成 -----
+function finish(){
+ const r=P.route,ids=routeIds(r),order=['30','60','120'],more=order.slice(order.indexOf(r)+1).find(k=>nextIn(k));
+ app.innerHTML=`<div class="wrap"><div class="card"><div style="font-size:26px;font-weight:700;color:var(--red)">恭喜你！</div>
+ <p>${ROUTES[r].n}路線完成，蓋了 ${ids.length} 個章。</p>
+ <div class="stamps">${ids.map((id,i)=>`<div class="stamp" style="animation-delay:${i*120}ms">${esc(byId(id).sh||byId(id).n.slice(0,5))}</div>`).join('')}</div>
+ ${more?`<p>想再多練？${ROUTES[more].n}路線的前面幾站你都做過了，直接從新的站開始，大約 ${leftMin(more)} 分鐘。</p><button class="pri" id="more" style="width:100%">接著走 ${ROUTES[more].n}</button>`:''}
+ <button class="ghost" id="home" style="width:100%;margin-top:8px">回首頁</button></div></div>`;
+ const m=document.getElementById('more');if(m)m.onclick=()=>{P.route=more;save();go({v:'station',id:nextIn(more)})};
+ document.getElementById('home').onclick=()=>go({v:'home'});
+}
+
+// ----- 模擬考：隨機一題、計時、不給重點 -----
+function mock(){
+ const s=byId(view.id),lim=s.type==='申論'?20:8,key='mock_'+s.id;
+ const prev=sessionStorage.getItem(key)||'';
+ app.innerHTML=`<div class="top"><div class="in"><button class="ghost" id="home">← 首頁</button><b>模擬考・${s.type}</b><span class="timer" id="tm"></span></div></div><div class="wrap">
+ <div class="box q"><b>${esc(s.task.q)}</b><div class="small">建議 ${lim} 分鐘・不看重點、不給提示</div></div>
+ <textarea id="ta" placeholder="定義 → 概念連結 → 具體案例">${esc(prev)}</textarea><div class="meta"><span id="cnt">${prev.length} 字</span><span></span></div>
+ <details class="box" id="ans" hidden><summary>範例答案</summary>${fmt(s.task.a)}<div class="small" style="margin-top:8px">評分要點：${s.task.rub.map(esc).join('、')}</div></details>
+ </div><div class="dock"><div class="in"><button class="pri" id="go">交卷，看範例</button></div></div>`;
+ const tm=document.getElementById('tm'),ta=document.getElementById('ta');
+ const tick=()=>{const left=lim*60-Math.floor((Date.now()-view.t0)/1000);tm.textContent=left>0?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'時間到';};tick();timer=setInterval(tick,1000);
+ ta.oninput=()=>{sessionStorage.setItem(key,ta.value);document.getElementById('cnt').textContent=ta.value.length+' 字'};
+ document.getElementById('home').onclick=()=>go({v:'home'});
+ document.getElementById('go').onclick=()=>{clearInterval(timer);const a=document.getElementById('ans');a.hidden=false;a.open=true;a.scrollIntoView({behavior:'smooth'})};
+}
+
+function copyAll(){
+ const txt=S.filter(s=>s.ready&&sp(s.id).ans).map(s=>`【${s.n}】\n題目：${s.task.q}\n我的答案：\n${sp(s.id).ans}`).join('\n\n');
+ if(!txt){toast('還沒有寫過答案');return}
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('已複製，可以貼到備忘錄')).catch(()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('已複製')}catch(e){toast('複製失敗')}t.remove()});
+}
+render();
+</script>
+</body>
+</html>
