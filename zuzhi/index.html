@@ -93,6 +93,11 @@ textarea{width:100%;min-height:46vh;font-size:16px!important;line-height:1.7;fon
 .conf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .conf button{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:8px 4px;font-size:15px}
 .conf button.on{border-color:var(--brown);background:var(--brown2);font-weight:700}
+/* 必填提醒 */
+.need{border-color:var(--red)!important;background:#fff3f3!important;animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.needmsg{color:var(--red);font-weight:700;font-size:15px;margin-top:8px}
+.req{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;margin-inline-start:6px;vertical-align:2px}
 /* feedback */
 .fb{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;text-align:start}
 .fb h3{margin:0 0 2px;font-size:18px;color:var(--brown)}
@@ -303,6 +308,15 @@ function fmt(t){return esc(t).split('\n').map(l=>{const m=l.match(/^([^：]{1,8}
 function badge(id){const c=sp(id).conf;return c===1?'<span class="badge b-weak">還不會</span>':c===2?'<span class="badge b-ok">有點會</span>':c===3?'<span class="badge b-good">很穩</span>':''}
 function status(id){const p=sp(id);return p.done?'done':(p.seen||p.ans)?'seen':''}
 
+function need(el,msg,focus){
+ if(!el)return;el.classList.remove('need');void el.offsetWidth;el.classList.add('need');
+ let m=el.parentNode.querySelector('.needmsg[data-for="'+el.id+'"]');
+ if(!m){m=document.createElement('div');m.className='needmsg';m.dataset.for=el.id;el.insertAdjacentElement('afterend',m)}
+ m.textContent='↑ '+msg;
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+ if(focus)setTimeout(()=>el.focus({preventScroll:true}),400);
+}
+function unneed(el){if(!el)return;el.classList.remove('need');const m=el.parentNode.querySelector('.needmsg[data-for="'+el.id+'"]');if(m)m.remove()}
 function render(){clearInterval(timer);clearInterval(idle);({home,station,write,review,finish,mock})[view.v]()}
 
 // ----- 首頁：站點路徑 -----
@@ -363,10 +377,10 @@ function write(){
  </div><div class="dock"><div class="in"><button class="sec" id="back">← 再看重點</button><button class="pri" id="go">寫完了，對答案 ▶</button></div></div>`;
  bindTop();
  const ta=document.getElementById('ta'),cnt=document.getElementById('cnt'),sv=document.getElementById('sv');let last=Date.now(),cheers=0;
- ta.oninput=()=>{p.ans=ta.value;save();cnt.textContent=ta.value.length+' 字';sv.textContent='已存檔';last=Date.now()};
+ ta.oninput=()=>{p.ans=ta.value;save();unneed(ta);cnt.textContent=ta.value.length+' 字';sv.textContent='已存檔';last=Date.now()};
  idle=setInterval(()=>{const ch=document.getElementById('cheer');if(!ch){clearInterval(idle);return}if(Date.now()-last>30000&&cheers<2){ch.innerHTML=`<div class="row new"><div class="av">米糕</div><div class="b">${esc(CHEER[(cheers+S.indexOf(s))%CHEER.length])}</div></div>`;cheers++;last=Date.now()}},5000);
  document.getElementById('hint').onclick=()=>{if(p.hint<3){p.hint++;save();render()}};document.getElementById('back').onclick=()=>go({v:'station',id:s.id});
- document.getElementById('go').onclick=()=>{if(!p.ans.trim()){toast('先寫幾個關鍵詞也好！');return}go({v:'review',id:s.id})};
+ document.getElementById('go').onclick=()=>{if(!p.ans.trim()){need(document.getElementById('ta'),'先在這裡寫幾個關鍵詞也好，才能對答案',true);return}go({v:'review',id:s.id})};
 }
 
 // ----- 對答案：我的答案 vs 範例、評分要點自動算分、自評信心 -----
@@ -378,13 +392,13 @@ function review(){
  <div class="box"><span class="tag">範例答案</span>${fmt(s.task.a)}</div>
  <div class="box chk"><b>評分要點，有寫到就打勾</b>${s.task.rub.map((r,k)=>`<label><input type="checkbox" data-k="${k}" ${p.chk[k]?'checked':''}>${esc(r)}</label>`).join('')}
  <p class="score" id="sc">${got()} / ${n}</p></div>
- <div class="box"><b>這題你覺得自己？</b><div class="conf">${['還不會','有點會','很穩'].map((t,i)=>`<button data-c="${i+1}" class="${p.conf===i+1?'on':''}">${t}</button>`).join('')}</div><div class="small" style="margin-top:6px">選「還不會」會放進首頁的「再練一次」。</div></div>
+ <div class="box" id="confbox"><b>這題你覺得自己？</b><span class="req">必選</span><div class="conf">${['還不會','有點會','很穩'].map((t,i)=>`<button data-c="${i+1}" class="${p.conf===i+1?'on':''}">${t}</button>`).join('')}</div><div class="small" style="margin-top:6px">選「還不會」會放進首頁的「再練一次」。</div></div>
  </div><div class="dock"><div class="in"><button class="sec" id="re">← 改答案</button><button class="pri" id="go">蓋章，下一站 ▶</button></div></div>`;
  bindTop();
  app.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{p.chk[c.dataset.k]=c.checked;save();document.getElementById('sc').textContent=got()+' / '+n});
- app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{p.conf=+b.dataset.c;save();app.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{p.conf=+b.dataset.c;save();unneed(document.getElementById('confbox'));app.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
  document.getElementById('re').onclick=()=>go({v:'write',id:s.id});
- document.getElementById('go').onclick=()=>{if(!p.conf){toast('先選一下你覺得自己會不會');return}p.done=true;save();const nx=nextIn(P.route);if(nx){toast('蓋章！下一站來了');go({v:'station',id:nx})}else go({v:'finish'})};
+ document.getElementById('go').onclick=()=>{if(!p.conf){need(document.getElementById('confbox'),'這題要先選喔：還不會、有點會或很穩');return}p.done=true;save();const nx=nextIn(P.route);if(nx){toast('蓋章！下一站來了');go({v:'station',id:nx})}else go({v:'finish'})};
 }
 
 // ----- 完成 -----
