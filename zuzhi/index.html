@@ -171,6 +171,10 @@ mark{background:var(--cill);color:inherit;border-radius:4px;padding:1px 2px;box-
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .ov .big.l5{font-size:42px}
 .toast.low{top:auto;bottom:calc(60px + env(safe-area-inset-bottom))}
+
+/* 筆記的圖、下載、留言 */
+.pic{width:100%;height:auto;display:block;margin:2px 0 14px}.pic text{font-family:var(--head)}
+a.sec{text-decoration:none}.dl{margin-bottom:16px}.hq{margin:18px 0}.hq h2{font-size:20px;margin-bottom:10px}.hq textarea{min-height:66px}.hq .sec{margin-top:10px}.hq .small{margin-top:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -205,7 +209,7 @@ const NOTE = {
   def: [['定義', '組織內部＋外部的溝通，把人類傳播的理論用在組織裡。'], ['重要性', '小到交換訊息、分享意義，大到形塑文化、達成目標。'], ['例子', '社團迎新：幹部分工是內部，對新生宣傳是外部。']],
   approach: [['文化（一定要會）', '像小社會，靠共享的價值觀。溝通是分享意義。'], ['古典', '像機器，講效率。溝通單向、由上而下。'], ['人際關係', '像家庭，重視士氣。溝通是多向的。'], ['人力資源', '把人當夥伴，重視成長。溝通開放、重參與。'], ['系統（權變）', '沒有最好的方式，看規模、任務、成員、環境。'], ['批判', '看權力：誰能說、誰說了算。']],
   culture: [['第一層 人造品', '看得見。校徽、制服、儀式。'], ['第二層 擁護的價值觀', '意識得到。校訓、標語。'], ['第三層 基本假設', '在潛意識裡，理所當然、看不見。'], ['連結', '三層互相影響，說的要和做的一致。']],
-  structure: [['功能式', '照專業分。專業集中，但跨部門難協調。'], ['事業部', '照產品、市場、顧客分。反應快，但資源會重複。'], ['混血式的矩陣', '從各部門調人組隊。有彈性，但一個人有兩個主管。'], ['新型', '無疆界組織，包含虛擬和網絡式。']],
+  structure: [['功能式', '照專業分。專業集中，但跨部門難協調。'], ['事業部', '照產品、市場、顧客分。反應快，但資源可能重複。'], ['混血式的矩陣', '從各部門調人組隊。有彈性，但一個人有兩個主管。'], ['新型', '無疆界組織，包含虛擬和網絡式。']],
   channel: [['管道看「路」', '訊息走哪條路，分正式和非正式。'], ['正式', '跟著組織結構走。公告、會議、簽呈。'], ['非正式', '像葡萄藤，傳得快，但容易失真。'], ['網絡看「人」', '誰跟誰溝通，誰是消息的中心。']],
   flow: [['下行', '主管往下講。容易漏失、扭曲。'], ['上行', '部屬往上報。容易少說少錯。'], ['平行', '同層級之間。容易本位主義。'], ['斜向', '不同部門，又不同層級。例如品管圈。'], ['解法', '說服與協調。']],
   assim: [['定義', '一個人進入、融入、離開組織的過程。'], ['三階段', '先期性的社會化 → 遭遇期 → 蛻變期'], ['雙向', '社會化是組織影響你，個人化是你影響組織。'], ['例子', '新生進熱舞社：先打聽，再學規矩，最後提議加開小組。']],
@@ -646,7 +650,7 @@ const S = [
     { k: '先借概念 1：取徑', t: '人力資源取徑：把人當夥伴，重視能力、成長和參與。\n權變論：沒有最好的管理方式，要看四方面來選：組織規模、任務、成員、外部環境。', link: ['approach'] },
     { ask: '寫完「我們採用人力資源取徑」之後，最該補哪一句？', o: ['因為大家都是好朋友', '因為規模小、任務是創意工作、成員是同學、環境變化快', '因為老師喜歡'], a: 1,
       y: '對。用權變論的四方面說理由，概念連結就出來了。', n: '補權變論的四方面：規模、任務、成員、環境。這樣才有概念連結。' },
-    { k: '先借概念 2：結構', t: '功能式：照專業分部門（行銷、財務），跨部門協調比較困難。\n事業部：照產品或顧客分，反應快，但每組都要有自己的剪輯、財務，資源會重複。\n混血式的矩陣：從各部門調人組隊，由專案經理帶，一個人有兩個主管。', link: ['structure'] },
+    { k: '先借概念 2：結構', t: '功能式：照專業分部門（行銷、財務），跨部門協調比較困難。\n事業部：照產品或顧客分，反應快，但每組都要有自己的剪輯、財務，資源可能重複。\n混血式的矩陣：從各部門調人組隊，由專案經理帶，一個人有兩個主管。', link: ['structure'] },
     { k: '先借概念 3：溝通和文化', t: '四方向：下行往下布達，上行往上回報，平行是同層級之間的協調，斜向是部門和層級都不同。\n文化三層：人造品看得見，擁護的價值觀說得出來，基本假設沒有人說出口。', link: ['flow', 'culture'] },
     { k: '每一段都要點名概念', t: '寫「依權變論」「這是平行溝通」「這是事業部的邏輯」，老師才看得到你在連結概念。' },
     { k: '選你寫得出來的公司', t: '上課出現過公關公司、複合餐飲、遊學、課後輔導。挑一個你真的想得出細節的，不用挑最厲害的。' },
@@ -834,6 +838,7 @@ function cup(pct, m) {
   ${low ? cake(m).replace('<svg ', '<svg x="36" y="104" width="76" height="76" ') : ''}</svg>`;
 }
 const IC = {
+  down: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500 -4.500M5 20h14"/>',
   back: '<path d="M15 5l-7 7 7 7"/>', gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
   card: '<rect x="4" y="7" width="13" height="13" rx="2.500"/><path d="M8 4h9.500A2.500 2.500 0 0 1 20 6.500V16"/>', clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
@@ -841,6 +846,71 @@ const IC = {
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>', share: '<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>', flag: '<path d="M6 21V4h12l-3 4 3 4H6"/>', eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'
 };
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+// ===== 重點筆記的圖：11 張，每張 320x250，字最小 15 =====
+const PIC = (() => {
+  const K = '#3A2217', S1 = '#5A321D', R = '#C93B2E', RL = '#FBE6E0', G = '#24703F', GL = '#DDF0DD', Y = '#F2BF2C', YL = '#FDF0C4', P1 = '#EDF3E8', M = '#66584B';
+  const t = (x, y, s, z = 15, c = K, a = 'middle') => `<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
+  const l = (x, y, s, z, c) => t(x, y, s, z, c, 'start');
+  const b = (x, y, w, h, f = '#fff', s = K, r = 10, k = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${k}"/>`;
+  const ln = (d, c = K, k = 2.5, e = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${k}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+  const hd = (x, y, r, c) => `<path d="M0 0L-9 -5.500L-9 5.500z" transform="translate(${x} ${y}) rotate(${r})" fill="${c}" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/>`;
+  // 箭頭；both 表示兩頭都有
+  const ar = (x1, y1, x2, y2, c = K, both = 0, k = 2.8) => { const r = Math.atan2(y2 - y1, x2 - x1), q = r * 180 / Math.PI, dx = Math.cos(r) * 7, dy = Math.sin(r) * 7; return ln(`M${both ? x1 + dx : x1} ${both ? y1 + dy : y1}L${x2 - dx} ${y2 - dy}`, c, k) + hd(x2, y2, q, c) + (both ? hd(x1, y1, q + 180, c) : ''); };
+  // 小人
+  const m = (x, y, c = '#fff', k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="${K}" stroke-width="${2.2 / k}" stroke-linejoin="round"><path d="M-11 25v-6a11 11 0 0 1 22 0v6z" fill="${c}"/><circle cy="-1" r="7.500" fill="#FFFEFA"/></g>`;
+  const ck = (x, y) => ln(`M${x} ${y}l4 4 7 -8`, G, 3), no = (x, y) => ln(`M${x + 1} ${y - 4}l8 8M${x + 9} ${y - 4}l-8 8`, R, 3);
+  const n = (x, y, i, c = R) => `<circle cx="${x}" cy="${y}" r="10.500" fill="${c}"/>` + t(x, y + 5.3, i, 15, '#fff');
+  const ks = (k, x, y, w) => cake(k, false).replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
+  const st = (x, y, w, h, s, f) => b(x, y, w, h, f, K, 5) + t(x + w / 2, y + 19, s, 15);
+  const g = {
+    def: b(8, 14, 156, 108, GL) + b(54, 2, 64, 26, S1, S1, 8) + t(86, 21, '組織', 17, '#fff')
+      + m(38, 52, YL) + m(86, 52, YL) + m(134, 52, YL) + ar(50, 60, 74, 60, G, 1) + ar(98, 60, 122, 60, G, 1) + t(86, 98, '內部溝通', 16, G) + t(86, 116, '幹部分工', 15, M)
+      + ar(170, 60, 214, 60, R, 1, 3.4) + m(234, 46, RL) + m(262, 56, RL) + m(290, 46, RL) + t(262, 98, '外部溝通', 16, R) + t(262, 116, '對新生宣傳', 15, M)
+      + [['交換訊息', 36], ['分享意義', 56], ['形塑文化', 76], ['達成目標', 96]].map(([s, h], i) => b(6 + i * 77, 246 - h, 77, h, [P1, GL, YL, RL][i], K, 0) + t(44.5 + i * 77, 246 - h + 22, s, 15)).join('') + l(8, 160, '重要性：', 15, M) + l(8, 180, '從小到大', 15, M),
+    approach: [
+      ['文化', '像小社會', '溝通＝分享意義', '<circle r="4"/><circle cx="-11" cy="9" r="4"/><circle cx="11" cy="9" r="4"/><circle cy="-13" r="4"/><path d="M0 -9v5M-3 3l-5 4M3 3l5 4"/>'],
+      ['古典', '像機器', '單向、由上而下', '<circle r="8"/><path d="M0 -14v5M0 9v5M-14 0h5M9 0h5M-10 -10l3.500 3.500M6.500 6.500l3.500 3.500M10 -10l-3.500 3.500M-6.500 6.500l-3.500 3.500"/>'],
+      ['人際關係', '像家庭', '多向、重視士氣', '<path d="M-14 0L0 -13 14 0M-10 -2v14h20v-14"/><path d="M0 8c-9 -6 -3 -11 0 -6 3 -5 9 0 0 6z" fill="#FBE6E0"/>'],
+      ['人力資源', '像夥伴', '開放、重視參與', '<path d="M0 13V-2M0 2C-10 2 -13 -4 -13 -9 -5 -10 0 -6 0 2zM0 -2C0 -10 5 -14 13 -13 13 -6 8 -2 0 -2zM-9 13h18"/>'],
+      ['系統（權變）', '沒有最好的', '規模任務成員環境', '<path d="M-11 -4a12 12 0 0 1 21 -3M11 4a12 12 0 0 1 -21 3M11 -14v7h-7M-11 14v-7h7"/>'],
+      ['批判', '看權力', '誰能說、誰說了算', '<path d="M-13 -3v7h6l11 8v-23l-11 8zM9 -4q4 4 0 9M13 -8q8 8 0 17"/>']
+    ].map(([a, c, d, i], k) => { const x = 3 + k % 2 * 159, y = 3 + Math.floor(k / 2) * 83; return b(x, y, 155, 78, k ? '#fff' : YL, k ? '#CFDBC6' : K, 12) + `<g transform="translate(${x + 24} ${y + 28})" fill="none" stroke="${R}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${i}</g>` + l(x + 48, y + 23, a, 17) + l(x + 48, y + 44, c, 15, M) + l(x + 12, y + 67, d, 15) + (k ? '' : b(x + 88, y - 1, 66, 23, R, R, 8) + t(x + 121, y + 16, '一定要會', 14.5, '#fff')); }).join(''),
+    culture: '<circle cx="98" cy="104" r="94" fill="#DDF0DD" stroke="#3A2217" stroke-width="2.500"/><circle cx="98" cy="104" r="63" fill="#FDF0C4" stroke="#3A2217" stroke-width="2.500"/><circle cx="98" cy="104" r="32" fill="#F3B5A8" stroke="#3A2217" stroke-width="2.500"/>'
+      + t(98, 32, '看得見', 15, G) + t(98, 61, '意識得到', 15, '#7A5400') + t(98, 109, '看不見', 15, '#7A1D14')
+      + ln('M150 26L196 26', K, 2) + ln('M146 64Q176 92 196 92', K, 2) + ln('M124 122Q160 164 196 162', K, 2)
+      + l(202, 24, '人造品', 18) + l(202, 45, '校徽、制服、', 15, M) + l(202, 63, '儀式', 15, M) + l(202, 98, '擁護的價值觀', 18) + l(202, 119, '校訓、標語', 15, M) + l(202, 167, '基本假設', 18) + l(202, 188, '潛意識裡，', 15, M) + l(202, 206, '理所當然', 15, M)
+      + b(20, 216, 280, 31, S1, S1, 12) + t(160, 237, '說的和做的，要一致', 16, '#fff'),
+    structure: [['功能式', '專業集中', '跨部門', '難協調'], ['事業部', '反應快', '資源可能', '會重複'], ['混血式的矩陣', '有彈性', '一個人有', '兩個主管']].map(([a, c, d, e], i) => { const x = 2 + i * 107; return b(x, 3, 102, 204, '#fff', '#CFDBC6', 12) + t(x + 51, 25, a, i > 1 ? 15.5 : 18) + ln(`M${x + 10} 132h82`, '#CFDBC6', 2) + ck(x + 9, 148) + l(x + 28, 153, c, 15) + no(x + 10, 172) + l(x + 28, 177, d, 15) + l(x + 28, 196, e, 15); }).join('')
+      + b(37, 38, 32, 19, S1, S1, 5) + ln('M53 57v11M18 79v-11h70v11M53 68v11') + ['行銷', '財務', '人資'].map((s, i) => b(3.500 + i * 33.300, 79, 32.500, 24, YL, K, 5, 1.8) + t(19.8 + i * 33.300, 96, s, 14)).join('') + t(53, 121, '照專業分', 15, M)
+      + b(144, 38, 32, 19, S1, S1, 5) + ln('M160 57v11M136 79v-11h48v11') + ['A', 'B'].map((s, i) => b(113 + i * 49, 79, 45, 24, GL, K, 5, 1.8) + t(135.5 + i * 49, 96, '產品' + s, 14)).join('') + t(160, 121, '照產品分', 15, M)
+      + b(222, 50, 26, 19, S1, S1, 5) + b(222, 80, 26, 19, S1, S1, 5) + b(254, 34, 22, 15, R, R, 4) + b(284, 34, 22, 15, R, R, 4) + ln('M248 59.500h50M248 89.500h50M265 49v44M295 49v44', K, 2) + [[265, 59.5], [295, 59.5], [265, 89.5], [295, 89.5]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="6.500" fill="${i ? '#fff' : Y}" stroke="${K}" stroke-width="2"/>`).join('') + t(267, 121, '調人組隊', 15, M)
+      + b(20, 214, 280, 31, GL, G, 12) + t(160, 235, '新型：無疆界組織（虛擬、網絡式）', 15.5, G),
+    channel: l(4, 20, '管道，看「路」', 18) + b(6, 32, 52, 27, S1, S1, 8) + t(32, 51, '主管', 15, '#fff') + b(262, 32, 52, 27, YL, K, 8) + t(288, 51, '員工', 15) + ar(64, 45, 256, 45, G, 0, 5) + b(92, 33, 126, 25, '#fff', G, 8) + t(155, 51, '正式：公告、會議', 15, G)
+      + ln('M32 62c0 34 34 40 58 28s28 26 56 24 30 -34 60 -26 82 14 82 -24', '#7A4B8C', 3) + [[92, 98], [204, 98]].map(([x, y]) => [[0, 0], [9, 0], [4.5, 8]].map(([p, q]) => `<circle cx="${x + p}" cy="${y + q}" r="5" fill="#B58AC4" stroke="#7A4B8C" stroke-width="1.500"/>`).join('')).join('') + t(160, 84, '非正式：像葡萄藤', 15, '#6A3B7C') + t(160, 134, '傳得快，但容易失真', 15, '#6A3B7C')
+      + ln('M4 147h312', '#CFDBC6', 2) + l(4, 172, '網絡，看「人」', 18) + l(4, 200, '誰跟誰溝通', 16) + l(4, 224, '誰在消息的中心', 16) + ln('M232 200L176 172M232 200L180 232M232 200L292 170M232 200L298 226M232 200L238 164M176 172L180 232', K, 2.2) + [[176, 172], [180, 232], [292, 170], [298, 226], [238, 164]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#FFFEFA" stroke="${K}" stroke-width="2.200"/>`).join('') + `<circle cx="232" cy="200" r="16" fill="${R}" stroke="${K}" stroke-width="2.500"/>`,
+    flow: b(4, 4, 134, 150, P1, '#CFDBC6', 14) + b(182, 4, 134, 150, P1, '#CFDBC6', 14) + t(71, 150, '行銷部', 15, M) + t(249, 150, '財務部', 15, M)
+      + b(40, 16, 62, 30, S1, S1, 8) + t(71, 37, '主管', 17, '#fff') + b(218, 16, 62, 30, S1, S1, 8) + t(249, 37, '主管', 17, '#fff') + b(40, 100, 62, 30, YL, K, 8) + t(71, 121, '員工', 17) + b(218, 100, 62, 30, YL, K, 8) + t(249, 121, '員工', 17)
+      + ar(56, 50, 56, 96, R, 0, 3.4) + ar(86, 96, 86, 50, G, 0, 3.4) + n(38, 73, 1) + n(104, 73, 2, G) + ar(108, 30, 212, 30, '#7A5400', 1, 3.4) + n(160, 30, 3, '#7A5400') + ar(108, 110, 214, 52, '#2D5F8A', 1, 3.4) + n(161, 81, 4, '#2D5F8A')
+      + [[1, R, '下行', '漏失、扭曲'], [2, G, '上行', '少說少錯'], [3, '#7A5400', '平行', '本位主義'], [4, '#2D5F8A', '斜向', '例：品管圈']].map(([i, c, a, d], k) => { const x = 4 + k % 2 * 162, y = 178 + Math.floor(k / 2) * 27; return n(x + 11, y - 5, i, c) + l(x + 27, y, a, 16, c) + l(x + 64, y, d, 15); }).join('')
+      + t(160, 240, '解法：說服與協調', 16, S1),
+    assim: t(160, 18, '進入、融入、離開組織的過程', 16)
+      + ['先期性的社會化', '遭遇期', '蛻變期'].map((s, i) => { const x = 2 + i * 108; return b(x, 30, 100, 116, [P1, YL, GL][i], K, 12) + t(x + 50, 134, ['先打聽', '學規矩', '提議開新組'][i], 15, M) + (i < 2 ? ar(x + 100, 74, x + 108.500, 74, R, 0, 2) : ''); }).join('')
+      + t(52, 51, '先期性的', 16) + t(52, 69, '社會化', 16) + t(160, 53, '遭遇期', 17) + t(268, 53, '蛻變期', 17)
+      + m(34, 88, '#fff') + ln('M62 78h24v36h-24z', K, 2.2) + '<circle cx="80" cy="97" r="1.800" fill="#3A2217"/>' + ln('M142 70h36v44h-36z', K, 2.2) + ln('M142 70l-14 7v42l14 -5', K, 2.2) + m(160, 88, Y) + ln('M236 114h64', K, 2.2) + m(254, 88, Y) + m(284, 88, '#fff') + ln('M249 78l1.500 -8 3.500 4 3.500 -4 1.500 8', R, 2.2)
+      + b(4, 166, 58, 66, S1, S1, 12) + t(33, 205, '組織', 18, '#fff') + b(258, 166, 58, 66, YL, K, 12) + t(287, 205, '你', 20) + t(160, 176, '社會化：組織影響你', 15.5) + ar(70, 187, 250, 187, R, 0, 3.4) + ar(250, 211, 70, 211, G, 0, 3.4) + t(160, 232, '個人化：你影響組織', 15.5),
+    emotion: t(160, 18, '組織要你表現出特定的情緒', 16) + b(4, 32, 128, 166, P1, '#CFDBC6', 14) + b(188, 32, 128, 166, YL, Y, 14) + t(68, 55, '真實的感覺', 16) + t(252, 55, '表現出來的', 16) + ks('oops', 23, 60, 90) + ks('joy', 207, 60, 90) + t(68, 170, '身體不舒服', 15, M) + t(68, 189, '好累', 15, M) + t(252, 170, '「歡迎光臨！」', 15, M) + t(252, 189, '笑著說', 15, M) + ar(136, 118, 184, 118, R, 0, 4) + t(160, 86, '壓抑', 16, R) + t(160, 105, '改變', 16, R) + b(20, 210, 280, 32, S1, S1, 12) + t(160, 232, '不只服務業，每個工作都有', 16, '#fff'),
+    pr: b(130, 40, 60, 86, S1, S1, 14) + t(160, 78, '組織', 18, '#fff') + t(160, 100, '說話', 15, '#fff') + t(58, 20, '對內 4 項', 17, G) + t(262, 20, '對外 3 項', 17, R)
+      + ['教化與訓練', '士氣與滿意度', '報酬與福利', '組織變革'].map((s, i) => b(3, 32 + i * 31, 110, 26, GL, G, 9, 1.8) + t(58, 50.5 + i * 31, s, 15)).join('') + ['行銷', '公關與形象', '議題管理'].map((s, i) => b(207, 38 + i * 38, 110, 28, RL, R, 9, 1.8) + t(262, 57.5 + i * 38, s, 15)).join('') + ar(128, 83, 116, 83, G, 0, 2) + ar(192, 83, 204, 83, R, 0, 2)
+      + b(3, 164, 314, 83, '#fff', '#CFDBC6', 14) + t(160, 184, '利害關係人：會影響，或被影響', 15.5) + ['員工', '顧客', '股東', '媒體', '政府'].map((s, i) => m(36 + i * 62, 199, [GL, YL, P1, RL, '#DCE7F2'][i], .82) + t(36 + i * 62, 239, s, 15)).join(''),
+    crisis: t(160, 18, '突然發生，傷到威信和聲譽', 16) + [['準備好', ['議題管理', '風險預警', 'SOP', '應變小組'], P1], ['做到位', ['做＞說', '先負責', '先止血'], YL], ['分開說', ['對象不同', '說法不同', '透明、雙向'], GL]].map(([a, d, f], i) => { const x = 2 + i * 107; return b(x, 32, 102, 172, f, K, 12) + n(x + 17, 51, i + 1) + l(x + 33, 57, a, 18) + d.map((s, k) => t(x + 51, (d.length > 3 ? 131 : 137) + k * (d.length > 3 ? 20 : 23), s, 15.5)).join(''); }).join('')
+      + ln('M34 92a19 19 0 0 1 38 0zM53 92v14a5 5 0 0 1 -10 0M53 73v-4', R, 2.6) + `<path d="M160 68c9 9 15 15 15 26a15 15 0 0 1 -30 0c0 -6 3 -10 6 -13 1 4 3 5 5 5 0 -7 0 -12 4 -18z" fill="${Y}" stroke="${R}" stroke-width="2.600" stroke-linejoin="round"/>` + ln('M242 72h26v18h-15l-6 7v-7h-5zM272 84h23v16h-4v6l-6 -6h-13z', R, 2.6)
+      + b(8, 213, 304, 32, '#fff', '#CFDBC6', 12) + t(160, 235, '例：世新創校 70 年信任危機', 16),
+    company: [['公司', '開什麼'], ['取徑', '用權變論', '說理由'], ['結構', '說缺點', '也說解法'], ['SWOT', '後面接', '一個策略'], ['文化', '洋蔥三層'], ['溝通', '四方向']].map(([a, c, d], i) => { const x = 2 + i % 3 * 111, y = 11 + (i > 2 ? 124 : 0), k = [1, 2, 3, 6, 5, 4][i]; return b(x, y, 94, 102, k === 6 ? YL : '#fff', K, 14) + n(x + 47, y + 1, k) + t(x + 47, y + 40, a, 20) + t(x + 47, y + (d ? 66 : 74), c, 15.5, M) + (d ? t(x + 47, y + 86, d, 15.5, M) : ''); }).join('')
+      + ar(97, 63, 112, 63, R, 0, 3) + ar(208, 63, 223, 63, R, 0, 3) + ar(271, 114, 271, 124, R, 0, 3) + ar(222, 187, 207, 187, R, 0, 3) + ar(111, 187, 96, 187, R, 0, 3)
+  };
+  return id => `<svg class="pic" viewBox="0 0 320 250" role="img" aria-label="${NOTE[id].map(x => x.join('：')).join('。')}">${g[id]}</svg>`;
+})();
 
 // ===== 小工具 =====
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -946,7 +1016,7 @@ const T = (() => {
     tick(); if (type === '使用' && (!dirty || o.act < 5 || Date.now() - lastSend < 15e3 || o.sent > 30)) return;
     const d = data(type), b = new URLSearchParams(); for (const k in LOGF.e) b.append('entry.' + LOGF.e[k], d[k] == null ? '' : d[k]);
     window.__lastLog = d; dirty = false; lastSend = Date.now(); o.sent++; if (live()) post(LOGF.url, b);
-    else if (real() && (type === '考後回報' || (type === '回饋（有寫）' && P.rx && P.rx.a < 0))) { const m = new URLSearchParams(); m.append('entry.' + LOGF.e['類型'], type); m.append('entry.' + LOGF.e['回饋選項'], o.fbs); if (type !== '考後回報') m.append('entry.' + LOGF.e['回饋文字'], o.fbt); post(LOGF.url, m); }
+    else if (real() && (type === '考後回報' || (type === '回饋（有寫）' && (o.fbs === '筆記頁' || P.rx && P.rx.a < 0)))) { const m = new URLSearchParams(); m.append('entry.' + LOGF.e['類型'], type); m.append('entry.' + LOGF.e['回饋選項'], o.fbs); if (type !== '考後回報') m.append('entry.' + LOGF.e['回饋文字'], o.fbt); post(LOGF.url, m); }
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) send(); else lastTick = lastTouch = Date.now(); });
   addEventListener('pagehide', () => send());
@@ -1013,14 +1083,18 @@ const VIEW = {};
 
 // ----- 首頁 -----
 const parts = (s, ci, act) => s.task.parts.map(pt => { const cs = pt.cases; return `<p><b>${esc(pt.k)}</b>${pt.tbc ? TB : ''}${cs && cs.length > 1 ? `<span class="chips">${cs.map((c, k) => `<button class="chip${k === ci ? ' on' : ''}" data-a="${act}" data-x="${act === 'ncase' ? s.id + ',' : ''}${k}">${esc(c.t)}</button>`).join('')}</span>` : ''}<span>${esc(cs ? (cs[ci] || cs[0]).x : pt.model)}</span></p>`; }).join('');
-const note = (s, i) => `<section class="note" id="n-${s.id}"><h2><i>${i + 1}</i>${esc(s.sh)}</h2>${NOTE[s.id].map(x => `<p><b>${esc(x[0])}</b>${esc(x[1])}</p>`).join('')}<details data-n="${s.id}"><summary>考卷可以這樣寫</summary><div class="ans">${parts(s, 0, 'ncase')}${btn('sec full', 'open', '練這題', `data-x="${s.id}"`)}</div></details></section>`;
+const note = (s, i) => `<section class="note" id="n-${s.id}"><h2><i>${i + 1}</i>${esc(s.sh)}</h2>${PIC(s.id)}${NOTE[s.id].map(x => `<p><b>${esc(x[0])}</b>${esc(x[1])}</p>`).join('')}<details data-n="${s.id}"><summary>考卷可以這樣寫</summary><div class="ans">${parts(s, 0, 'ncase')}${btn('sec full', 'open', '練這題', `data-x="${s.id}"`)}</div></details></section>`;
 const tile = (a, x, i, t, n) => `<button class="tile" data-a="${a}" data-x="${x}">${ic(i)}<b>${t}</b>${n ? `<em>${n}</em>` : ''}</button>`;
+// 整份筆記打包成一個 PDF。LINE 裡面不能下載，改用手機瀏覽器開
+const PDF = () => { const app = ['LINE', 'IG', 'FB'].includes(T.br); return `<a class="sec full dl" data-t="下載整份筆記" href="zuzhi-notes.pdf${T.br === 'LINE' ? '?openExternalBrowser=1' : ''}"${app ? '' : ' download="組織溝通重點筆記.pdf"'}>${ic('down')}下載整份筆記 PDF</a>`; };
+// 只看筆記的人也能留一句話，想寫才寫
+const HQ = () => `<section class="card hq">${P.hq && !D.hm ? `<h2>收到了，謝謝你</h2>${btn('lnk', 'hqmore', '再寫一句')}` : `<h2>哪裡看不懂？還缺什麼？</h2><textarea id="hq" aria-label="哪裡看不懂？還缺什麼？" placeholder="例如：矩陣和事業部分不出來">${esc(D.hq || '')}</textarea>${btn('sec full', 'hqgo', '送出')}<p class="small">不用留名字，幾個字也可以。</p>`}</section>`;
 VIEW.home = () => {
   const L = left(), t = dayN(), doing = P.tab === 'do', inapp = ['LINE', 'IG', 'FB'].includes(T.br);
   const dd = L > 0 ? `${md(EX)} 期末考，還有 <b>${L}</b> 天` : L === 0 ? '今天期末考，加油' : '考完了，辛苦了';
   const poll = L < 0 ? `<section class="card main"><h2>這次考了哪幾站？</h2><div class="chips">${S.map(s => `<button class="chip${(P.ex || []).includes(s.id) ? ' on' : ''}" data-a="exam" data-x="${s.id}">${s.sh}</button>`).join('')}</div>${btn('pri full', 'examgo', P.exs ? '已經送出，謝謝你' : '送出', P.exs ? 'disabled' : '')}</section>` : '';
   let body;
-  if (!doing) body = `<details class="ten"><summary>老師 12/21 點名的十件事</summary><div class="din"><ol class="last">${COURSE.last.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol></div></details><div class="notes">${S.map(note).join('')}</div>${L >= 0 ? btn('pri full', 'home2', '看完了，來練習', 'data-x="do" style="margin-top:18px"') : ''}`;
+  if (!doing) body = `${PDF()}<details class="ten"><summary>老師 12/21 點名的十件事</summary><div class="din"><ol class="last">${COURSE.last.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol></div></details><div class="notes">${S.map(note).join('')}</div>${HQ()}${L >= 0 ? btn('pri full', 'home2', '看完了，來練習', 'data-x="do"') : ''}`;
   else {
     const r = P.route, ids = routeIds(r), nx = nextIn(r), last = P.last && byId(P.last.id), cont = last && !sp(last.id).done && (sp(last.id).seen || tried(sp(last.id))), tgt = cont ? last.id : nx, first = !S.some(s => sp(s.id).seen || tried(sp(s.id))), nq = due().length, z = half(), pc = ready(), dn = S.filter(s => sp(s.id).done).length;
     const main = L === 1 && !first && P.nt !== t ? `<h2>考前一晚，不讀新的</h2>${btn('pri full', 'quiz', nq ? '把錯過的再考一次' : '抽考 8 題', 'data-x="today" id="start"')}${btn('lnk', 'night', '還想多走一站')}` : L === 0 ? `<h2>今天看重點就好</h2>${btn('pri full', 'home2', '打開重點筆記', 'data-x="" id="start"')}`
@@ -1036,7 +1110,7 @@ VIEW.home = () => {
   <div class="seg two" role="tablist"><button role="tab" aria-selected="${!doing}" class="${doing ? '' : 'on'}" data-a="home2" data-x="">重點筆記</button><button role="tab" aria-selected="${doing}" class="${doing ? 'on' : ''}" data-a="home2" data-x="do">練習</button></div>
   ${noSave && doing ? '<p class="warnb">這個瀏覽器不會存檔，建議改用 Safari 或 Chrome。</p>' : ''}${poll}${body}
   <footer class="foot"><p>只是猜題，不代表考試會這樣考。</p><p>這裡會匿名記錄使用狀況，不收姓名和答案。<button class="lnk" data-a="track">${P.set.track ? '不要記錄我' : '已關閉，點這裡打開'}</button></p></footer></main>`;
-  $$('details[data-n]').forEach(d => { d.ontoggle = () => { if (d.open) T.use('看完整答案'); }; });
+  $$('details[data-n]').forEach(d => { d.ontoggle = () => { if (d.open) { T.use('看完整答案'); T.ev('展開 ' + byId(d.dataset.n).sh); } }; });
 };
 
 // ----- 1 讀重點：一次一句的聊天 -----
@@ -1265,13 +1339,15 @@ const A = {
   mkend() { P.mr = (P.mr || []).concat({ d: dayN(), ids: P.mk.ids, h: D.r.h, n: D.r.n, a: P.mk.a }); P.mk = null; markDay(); save(); T.ev(`模擬考 ${D.r.h}/${D.r.n}`); home(); toast('成績記下來了'); }, mkquit() { if (!D.qt) { D.qt = 1; const d = D; setTimeout(() => { d.qk = 1; }, 600); return toast('再按一次就放棄這次模擬考'); } if (!D.qk) return; P.mk = null; save(); home(); },
   fq(x) { const a = (D.a || P.fa || []).concat(+x); D.a = a; P.fa = a.length === 1 ? a : null; save(); T.ev('回饋' + a.length); if (a.length === 2) { P.rx = { a: a[0], b: a[1], t: dayN() }; if (a[0] === 4) P.fbt = 0; P.fb = P.fb || {}; P.fb[P.route] = true; D.redo = 0; D.a = null; save(); sendFb(''); render(); rice(24); const r = $('#rx'); if (r) scrollTo(0, r.getBoundingClientRect().top + scrollY - 70); } else { render(); const q = $('#fbq'); scrollTo(0, q.getBoundingClientRect().top + scrollY - 90); } }, fskip() { P.rx = { a: -1, b: -1, t: dayN() }; P.fa = null; D.redo = 0; D.a = null; save(); T.ev('跳過回饋'); render(); scrollTo(0, 0); }, redo() { D.redo = 1; D.a = []; P.fa = null; save(); render(); const q = $('#fbq'); if (q) scrollTo(0, q.getBoundingClientRect().top + scrollY - 90); },
   rxgo(x) { const [a, b] = x.split(':'); a === 'notes' ? A.home2('') : a === 'open' ? A.open(b) : a === 'check' ? go({ v: 'check', id: b }) : a === 'quiz' ? A.quiz(b) : A.go(a); }, oqc(x) { const t = $('#oq'); t.value = `如果只能改一個地方，我會改「${x}」，因為`; D.oq = t.value; t.focus(); t.setSelectionRange(t.value.length, t.value.length); },
+  hqgo() { const t = $('#hq'), v = t.value.trim(); if (!v) { need(t, '寫幾個字就好，例如「看不懂矩陣」'); t.focus({ preventScroll: true }); return; } const o = T.o, k = [o.fbs, o.fbt]; o.fbs = '筆記頁'; o.fbt = v; T.send('回饋（有寫）'); [o.fbs, o.fbt] = k; P.hq = (P.hq || 0) + 1; D.hq = ''; D.hm = 0; save(); const y = scrollY; render(); scrollTo(0, y); toast('收到了，謝謝你'); }, hqmore() { D.hm = 1; const y = scrollY; render(); scrollTo(0, y); $('#hq').focus({ preventScroll: true }); },
   oqgo() { const t = $('#oq'), v = t.value.trim(); const w = v.replace(/^如果只能改一個地方，我會改/, '').replace(/^「(.*)」，因為$/, '$1').trim(); if (!w) { need(t, '接一兩個字就好，例如「抽考」'); t.focus({ preventScroll: true }); return; } P.fbt = 1; save(); sendFb(v); const y = scrollY; render(); scrollTo(0, y); toast('收到了，謝謝你'); },
   more2(x) { P.route = x; save(); go({ v: 'read', id: nextIn(x) }); }, share: shareImg, rximg: rxImg, async shareup() { try { await navigator.share({ files: [new File([D.blob], 'migao.png', { type: 'image/png' })] }); } catch (e) { if (e.name !== 'AbortError') toast('這裡不能直接分享，長按圖片存起來'); } },
   set(x) { P.set[x] = P.set[x] ? 0 : 1; save(); render(); if (x === 'snd') snd('ok'); }, copyall() { const t = S.filter(s => sp(s.id).ans.trim()).map(s => `【${s.n}】\n題目：${s.task.q}\n我的答案：\n${sp(s.id).ans}`).concat((P.mr || []).flatMap(r => r.ids.filter(i => ((r.a || {})[i] || '').trim()).map(i => `【模擬考 ${md(r.d)}：${byId(i).n}】\n${r.a[i]}`))).join('\n\n'); t ? copy(t, '已複製，可以貼到備忘錄') : toast('還沒有寫過答案'); }, bk: () => copy(pack(), '備份碼複製好了'),
   rs() { const s = unpack($('#bkc').value); if (!s) return need($('#bkc'), '這不是備份碼，要整段貼上'); P = Object.assign({ route: '30', st: {}, last: null }, s); P.q = P.q || {}; P.days = P.days || []; P.co = P.co || { name: '', n: {} }; P.set = Object.assign({ snd: 0, big: 0, track: 1 }, P.set || {}); save(); home(); toast('還原好了'); }, wipe0() { D.w = 0; const y = scrollY; render(); scrollTo(0, y); }, wipe() { if (!D.w) { D.w = 1; const d = D; setTimeout(() => { d.wk = 1; }, 600); render(); scrollTo(0, document.documentElement.scrollHeight); return; } if (!D.wk) return; try { localStorage.removeItem(KEY); } catch (e) { } location.hash = ''; location.reload(); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const f = A[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset.x, b); } });
-document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.f) { const p = sp(V.id); p.fx = p.fx || {}; p.fx[e.target.dataset.f] = e.target.value; save(); unneed(e.target); } if (e.target.id === 'oq') { D.oq = e.target.value; unneed(e.target); } });
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.f) { const p = sp(V.id); p.fx = p.fx || {}; p.fx[e.target.dataset.f] = e.target.value; save(); unneed(e.target); } if (e.target.id === 'oq') { D.oq = e.target.value; unneed(e.target); } if (e.target.id === 'hq') { D.hq = e.target.value; unneed(e.target); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[data-t]'); if (a) { T.use(a.dataset.t); T.ev(a.dataset.t); } });
 document.addEventListener('keydown', e => { if (e.target.matches('textarea')) return; if (e.key === 'Enter' && e.target.dataset && e.target.dataset.f) { e.preventDefault(); addFix(e.target.dataset.f); } });
 // 手機跳出鍵盤時，把底部按鈕收起來，才不會擠
 if (matchMedia('(pointer:coarse)').matches) { document.addEventListener('focusin', e => { if (!e.target.matches('textarea,input')) return; document.body.classList.add('kb'); setTimeout(() => { const v = window.visualViewport, r = e.target.getBoundingClientRect(), h = v ? v.height : innerHeight; if (document.activeElement === e.target && (r.top < 56 || r.top + Math.min(r.height, 120) > h - 8)) scrollBy({ top: r.top - 110, behavior: 'smooth' }); }, 380); }); document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('textarea,input')) document.body.classList.remove('kb'); }, 120)); }
