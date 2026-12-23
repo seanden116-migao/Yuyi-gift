@@ -909,7 +909,7 @@ const PIC = (() => {
     company: [['公司', '開什麼'], ['取徑', '用權變論', '說理由'], ['結構', '說缺點', '也說解法'], ['SWOT', '後面接', '一個策略'], ['文化', '洋蔥三層'], ['溝通', '四方向']].map(([a, c, d], i) => { const x = 2 + i % 3 * 111, y = 11 + (i > 2 ? 124 : 0), k = [1, 2, 3, 6, 5, 4][i]; return b(x, y, 94, 102, k === 6 ? YL : '#fff', K, 14) + n(x + 47, y + 1, k) + t(x + 47, y + 40, a, 20) + t(x + 47, y + (d ? 66 : 74), c, 15.5, M) + (d ? t(x + 47, y + 86, d, 15.5, M) : ''); }).join('')
       + ar(97, 63, 112, 63, R, 0, 3) + ar(208, 63, 223, 63, R, 0, 3) + ar(271, 114, 271, 124, R, 0, 3) + ar(222, 187, 207, 187, R, 0, 3) + ar(111, 187, 96, 187, R, 0, 3)
   };
-  return id => `<svg class="pic" viewBox="0 0 320 250" role="img" aria-label="${NOTE[id].map(x => x.join('：')).join('。')}">${g[id]}</svg>`;
+  return id => `<svg class="pic" viewBox="0 0 320 250" role="img" aria-label="${NOTE[id].map(x => x.join('：').replace(/。$/, '')).join('。')}">${g[id]}</svg>`;
 })();
 
 // ===== 小工具 =====
