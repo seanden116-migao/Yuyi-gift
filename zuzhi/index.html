@@ -175,6 +175,10 @@ mark{background:var(--cill);color:inherit;border-radius:4px;padding:1px 2px;box-
 /* 筆記的圖、下載、留言 */
 .pic{width:100%;height:auto;display:block;margin:2px 0 14px}.pic text{font-family:var(--head)}
 a.sec{text-decoration:none}.dl{margin-bottom:16px}.hq{margin:18px 0}.hq h2{font-size:20px;margin-bottom:10px}.hq textarea{min-height:66px}.hq .sec{margin-top:10px}.hq .small{margin-top:12px;text-align:center}
+
+/* 複習進度 */
+.prog{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 16px;margin-bottom:12px;background:var(--rice);border:0;border-radius:16px;color:var(--ink);text-align:left}.prog .rdy{flex:none}.pb{flex:1;display:flex;gap:3px;min-width:0}.pb i{flex:1;height:12px;border-radius:4px;background:#DCE6D4}.pb .go{background:var(--rad,#F2BF2C)}.pb .ok{background:var(--cil,#24703F)}.pn{flex:none;font-family:var(--head);font-size:15px;color:var(--mute)}
+.cal{display:flex;gap:6px;margin:0 0 14px}.cal span{flex:1;height:34px;display:grid;place-items:center;border-radius:10px;background:#DCE6D4;font-family:var(--head);font-size:16px;color:var(--mute)}.cal .on{background:var(--cil,#24703F);color:#fff}.cal .now{box-shadow:0 0 0 2.500px var(--ink)}.cal .ex{background:var(--chili,#C93B2E);color:#fff}
 </style>
 </head>
 <body>
@@ -1089,12 +1093,16 @@ const tile = (a, x, i, t, n) => `<button class="tile" data-a="${a}" data-x="${x}
 const PDF = () => { const app = ['LINE', 'IG', 'FB'].includes(T.br); return `<a class="sec full dl" data-t="下載整份筆記" href="zuzhi-notes.pdf${T.br === 'LINE' ? '?openExternalBrowser=1' : ''}"${app ? '' : ' download="組織溝通重點筆記.pdf"'}>${ic('down')}下載整份筆記 PDF</a>`; };
 // 只看筆記的人也能留一句話，想寫才寫
 const HQ = () => `<section class="card hq">${P.hq && !D.hm ? `<h2>收到了，謝謝你</h2>${btn('lnk', 'hqmore', '再寫一句')}` : `<h2>哪裡看不懂？還缺什麼？</h2><textarea id="hq" aria-label="哪裡看不懂？還缺什麼？" placeholder="例如：矩陣和事業部分不出來">${esc(D.hq || '')}</textarea>${btn('sec full', 'hqgo', '送出')}<p class="small">不用留名字，幾個字也可以。</p>`}</section>`;
+// 第一頁的複習進度：一條 11 格，點了到練習頁看集章卡
+const PROG = () => { const n = S.filter(s => sp(s.id).done).length, pc = ready(); return `<button class="prog" data-a="home2" data-x="do" aria-label="複習進度：準備度 ${pc}%，做完 ${n} 站，共 ${S.length} 站。點一下看集章卡"><span class="rdy">準備度 <b>${pc}%</b></span><span class="pb">${S.map(s => { const p = sp(s.id); return `<i class="${p.done ? 'ok' : p.seen || tried(p) ? 'go' : ''}"></i>`; }).join('')}</span><span class="pn">${n} / ${S.length} 站</span></button>`; };
+// 練習日曆：哪幾天有來練
+const CAL = () => { const t = dayN(), d6 = [5, 4, 3, 2, 1, 0].map(i => EX - i); return `<div class="cal" role="img" aria-label="練習日曆，已經練習 ${d6.filter(d => d !== EX && P.days.includes(d)).length} 天">${d6.map(d => `<span class="${P.days.includes(d) ? 'on ' : ''}${d === t ? 'now ' : ''}${d === EX ? 'ex' : ''}">${d === EX ? '考' : md(d).split('/')[1]}</span>`).join('')}</div>`; };
 VIEW.home = () => {
   const L = left(), t = dayN(), doing = P.tab === 'do', inapp = ['LINE', 'IG', 'FB'].includes(T.br);
   const dd = L > 0 ? `${md(EX)} 期末考，還有 <b>${L}</b> 天` : L === 0 ? '今天期末考，加油' : '考完了，辛苦了';
   const poll = L < 0 ? `<section class="card main"><h2>這次考了哪幾站？</h2><div class="chips">${S.map(s => `<button class="chip${(P.ex || []).includes(s.id) ? ' on' : ''}" data-a="exam" data-x="${s.id}">${s.sh}</button>`).join('')}</div>${btn('pri full', 'examgo', P.exs ? '已經送出，謝謝你' : '送出', P.exs ? 'disabled' : '')}</section>` : '';
   let body;
-  if (!doing) body = `${PDF()}<details class="ten"><summary>老師 12/21 點名的十件事</summary><div class="din"><ol class="last">${COURSE.last.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol></div></details><div class="notes">${S.map(note).join('')}</div>${HQ()}${L >= 0 ? btn('pri full', 'home2', '看完了，來練習', 'data-x="do"') : ''}`;
+  if (!doing) body = `${L >= 0 ? PROG() : ''}${PDF()}<details class="ten"><summary>老師 12/21 點名的十件事</summary><div class="din"><ol class="last">${COURSE.last.map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol></div></details><div class="notes">${S.map(note).join('')}</div>${HQ()}${L >= 0 ? btn('pri full', 'home2', '看完了，來練習', 'data-x="do"') : ''}`;
   else {
     const r = P.route, ids = routeIds(r), nx = nextIn(r), last = P.last && byId(P.last.id), cont = last && !sp(last.id).done && (sp(last.id).seen || tried(sp(last.id))), tgt = cont ? last.id : nx, first = !S.some(s => sp(s.id).seen || tried(sp(s.id))), nq = due().length, z = half(), pc = ready(), dn = S.filter(s => sp(s.id).done).length;
     const main = L === 1 && !first && P.nt !== t ? `<h2>考前一晚，不讀新的</h2>${btn('pri full', 'quiz', nq ? '把錯過的再考一次' : '抽考 8 題', 'data-x="today" id="start"')}${btn('lnk', 'night', '還想多走一站')}` : L === 0 ? `<h2>今天看重點就好</h2>${btn('pri full', 'home2', '打開重點筆記', 'data-x="" id="start"')}`
@@ -1102,7 +1110,7 @@ VIEW.home = () => {
     body = `${inapp && !P.hideapp ? `<div class="warnb">進度只會存在 ${T.br} 裡面。<div class="acts">${T.br === 'LINE' ? btn('lnk', 'ext', '改用手機瀏覽器開') : ''}${btn('lnk', 'hideapp', '知道了')}</div></div>` : ''}
     ${L >= 0 ? `<section class="card main">${main}</section>` : ''}
     <div class="tiles">${L >= 0 ? tile('quiz', 'today', 'bolt', z ? '接著抽考' : '抽考', nq || '') : ''}${tile('go', 'cards', 'card', '速記卡')}${tile('go', 'cheat', 'sheet', '遮起來背')}${tile('go', 'mock', 'clock', '模擬考')}${tile('go', 'cases', 'shop', '我的案例')}${L >= 0 ? tile('go', 'done', 'flag', '考前處方') : ''}</div>
-    <div class="sech"><h2>集章卡</h2><span class="rdy">準備度 <b>${pc}%</b></span></div>
+    <div class="sech"><h2>集章卡</h2><span class="rdy">準備度 <b>${pc}%</b></span></div>${L >= 0 ? CAL() : ''}
     <div class="stamps">${S.map((s, i) => { const p = sp(s.id); return `<button class="st${p.done ? ' ok' : p.seen || tried(p) ? ' go' : ''}${ids.includes(s.id) ? ' rt' : ''}" data-a="stn" data-x="${s.id}" aria-label="${esc(s.n)}${p.done ? '，已蓋章' : ''}"><span class="o">${p.done ? seal(s) : i + 1}</span><span>${s.sh}</span></button>`; }).join('')}<div class="st"><span class="cupw">${cup(pc, pc < 15 ? 'sleep' : pc < 70 ? 'ok' : 'joy')}</span><span>${dn} / ${S.length}</span></div></div>`;
   }
   app.innerHTML = `<main class="wrap home${doing ? '' : ' wide'}">
